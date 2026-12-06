@@ -1,0 +1,246 @@
+# The tools and packages tools.linked.archi describes.
+#
+# What each one is for and who uses it is written here, by hand. Versions, release dates and the Linked.Archi
+# packages each release uses are read from npm and GitHub when the site is built (scripts/generate.py), so they
+# are never typed in. In a `get` block, `{version}` becomes the latest release's version and `{release_url}` its
+# page.
+#
+# Tools: `release` says where the latest release is published: `github` (a repository and the prefix of its
+# release tags) or `npm` (a package below). `pins` lists the files, read at that release's tag, that name the
+# Linked.Archi packages it uses: package.json files, or `name=version` lines; a pin's `note` is shown with it.
+# `subject` starts the tool page's first sentence when the name alone does not.
+
+tools:
+  - id: la-gram
+    name: la-gram
+    kind: Modeller, in the browser and on the desktop
+    summary: >-
+      Models architecture in RDF against the published Linked.Archi metamodels, and checks every change against
+      them while the model is drawn.
+    about: >-
+      la-gram opens and saves models as RDF files, imports ArchiMate exchange files, and draws each view in its
+      metamodel's notation. It validates the model with the metamodel's SHACL shapes, queries it with SPARQL and
+      keeps it in Git. Its canvas and its editing session are published for other applications to embed.
+    release: {github: linked-archi/la-gram, tag: la-gram-v}
+    pins: [{path: package.json}]
+    get: |-
+      Open it at [app.linked.archi/la-gram](https://app.linked.archi/la-gram/), or download the desktop app for
+      macOS, Linux or Windows from [its latest release]({release_url}).
+    builds_on: [kernel]
+    publishes: [la-gram-canvas, la-gram-session, la-gram-git]
+    links:
+      - {label: Open la-gram, url: "https://app.linked.archi/la-gram/"}
+      - {label: Documentation, url: "https://app.linked.archi/la-gram/docs/"}
+      - {label: Source, url: "https://github.com/linked-archi/la-gram"}
+
+  - id: la-gram-git
+    name: la-gram-git
+    kind: Command line and container image
+    summary: >-
+      Checks la-gram's models in Git, rewrites them as la-gram writes them, compares them by element and merges
+      them, on the command line and in CI.
+    about: >-
+      It runs from npm or as a container image, and its CI templates check every push and merge request. The
+      Linked.Archi platform runs it for its editing API.
+    release: {npm: la-gram-git}
+    pins: [{repo: linked-archi/la-gram, ref: "la-gram-git-v{version}", path: package.json, note: bundled}]
+    get: |-
+      ```sh
+      npm install --global @linked.archi/la-gram-git@{version}
+      docker pull ghcr.io/linked-archi/la-gram-git:{version}
+      ```
+    builds_on: [kernel]
+    used_by: [platform]
+    links:
+      - {label: In CI, url: "https://app.linked.archi/la-gram/docs/reference/la-gram-git-ci/"}
+      - {label: Container image, url: "https://app.linked.archi/la-gram/docs/reference/container-image/"}
+      - {label: Source, url: "https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-git"}
+
+  - id: rdf2docs
+    name: rdf2docs
+    kind: Documentation generator
+    summary: >-
+      Generates a documentation site from a Linked.Archi model in RDF: a page at the IRI of every element,
+      relationship and view, with the views drawn in their notation.
+    about: >-
+      It also writes a context document an AI assistant can answer architecture questions from. It runs from the
+      command line, in a container and in CI, so a model kept in a repository is documented at every push. la-gram's
+      canvas draws its views, in headless Chrome.
+    release: {github: linked-archi/rdf2docs, tag: v}
+    pins:
+      - {path: scripts/la-gram-renderer/package.json}
+      - {path: scripts/la-gram-renderer/versions.txt, format: lines}
+    get: |-
+      ```sh
+      docker pull ghcr.io/linked-archi/rdf2docs:{version}
+      ```
+      [The release]({release_url}) also carries the command line as one jar, `rdf2docs-{version}-all.jar`.
+    builds_on: [la-gram-canvas, kernel, diagram-viewport]
+    publishes: [diagram-viewport]
+    links:
+      - {label: Demo, url: "https://linked-archi.github.io/rdf2docs/"}
+      - {label: Source and documentation, url: "https://github.com/linked-archi/rdf2docs"}
+
+  - id: metamodel-studio
+    name: Metamodel Studio
+    kind: Metamodel designer, in the browser and on the command line
+    summary: >-
+      Designs a Linked.Archi metamodel and generates its asset set: ontology, SHACL shapes, SKOS taxonomy,
+      viewpoints, notation and manifest.
+    about: >-
+      It runs in the browser with nothing to install, and as the `la-studio` command. What it generates is checked
+      by loading it through the kernel, so la-gram reads what the metamodel's author designed. Its authoring engine
+      is published on its own.
+    release: {github: linked-archi/metamodel-studio, tag: v}
+    pins: [{path: package.json, note: for its checks}]
+    get: |-
+      ```sh
+      npm install --global https://github.com/linked-archi/metamodel-studio/releases/download/v{version}/linked-archi-metamodel-studio-{version}.tgz
+      la-studio serve
+      ```
+    builds_on: [kernel]
+    publishes: [metamodel-engine]
+    links:
+      - {label: Open the demo, url: "https://linked-archi.github.io/metamodel-studio/"}
+      - {label: Source and documentation, url: "https://github.com/linked-archi/metamodel-studio"}
+
+  - id: converters
+    name: Converters
+    subject: The converters
+    kind: Command lines and container image
+    summary: >-
+      Turn ArchiMate, BPMN, PlantUML, Structurizr/C4, Backstage and LeanIX sources into RDF aligned to the
+      meta.linked.archi namespaces.
+    about: >-
+      Each converter is a jar; one container image carries them all. They write a model's content, views and
+      provenance as named graphs, so models from several sources combine into one dataset.
+    links:
+      - {label: Overview and downloads, url: "https://meta.linked.archi/docs/tools/converters/"}
+      - {label: Documentation, url: "https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/"}
+
+  - id: agent-skills
+    name: Agent skills
+    subject: The agent skills
+    kind: Skills for coding agents
+    summary: >-
+      Give a coding agent the conventions of a Linked.Archi graph and a tested library of SPARQL templates, to
+      query and investigate a model.
+    about: >-
+      They install with APM, the agent package manager.
+    release: {github: linked-archi/linked-archi-apm, tag: v}
+    links:
+      - {label: Documentation, url: "https://linked-archi.github.io/linked-archi-apm/"}
+      - {label: Overview, url: "https://meta.linked.archi/docs/tools/apm/"}
+      - {label: Source, url: "https://github.com/linked-archi/linked-archi-apm"}
+
+  - id: workspace
+    name: Workspace
+    subject: The workspace
+    kind: Embeddable web app
+    status: In development
+    summary: >-
+      Shows a Linked.Archi model as an inventory, fact sheets, reports and diagrams, over the same RDF files
+      la-gram edits.
+    about: >-
+      It embeds in a host's page as a custom element or a Vue plugin, and has no backend of its own: its model logic
+      is the kernel's, so a model it saves is one la-gram would save. It opens local RDF files, or a model on a
+      Linked.Archi platform. Its diagrams use la-gram's canvas and editing session, and its reports the platform's
+      view renderers.
+    builds_on: [kernel, la-gram-canvas, la-gram-session, view-contracts, capability-map, report-view, diagram-viewport]
+
+  - id: platform
+    name: Platform
+    subject: The platform
+    kind: Server and portal
+    status: In development
+    summary: >-
+      Hosts Linked.Archi models in Git or RDF4J behind a branch-aware editing API: an editor proposes a change, a
+      curator reviews and publishes it, and both tools reload the published version.
+    about: >-
+      Its repository is the source of the shared view renderers: the view contracts, the graph packages, the
+      capability map and the report view.
+    builds_on: [la-gram-git]
+    publishes: [view-contracts, graph-core, graph-engine, graph-view, capability-map, report-view]
+
+packages:
+  - name: kernel
+    summary: >-
+      The model kernel: metamodel loading, permitted relationships, IRIs, model changes, diff and merge, SHACL
+      validation and canonical Turtle.
+    released: From its own repository.
+    source: https://github.com/linked-archi/kernel
+    used_by: [la-gram, la-gram-git, rdf2docs, metamodel-studio, workspace]
+    note: la-gram-git carries it bundled; Metamodel Studio checks its output with it.
+
+  - name: la-gram-git
+    summary: la-gram's command line for models in Git.
+    tool: la-gram-git
+    released: From la-gram's repository, on its own version line.
+    source: https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-git
+    used_by: [platform]
+    note: And CI pipelines, through its templates.
+
+  - name: la-gram-canvas
+    summary: Draws a diagram from an open kernel session, with la-gram's canvas.
+    released: With la-gram, under its version.
+    source: https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-canvas
+    used_by: [workspace, rdf2docs]
+
+  - name: la-gram-session
+    summary: la-gram's browser workbench for staging edits to a host's RDF draft.
+    released: With la-gram, under its version.
+    source: https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-session
+    used_by: [workspace]
+
+  - name: view-contracts
+    summary: >-
+      The data contracts the view renderers share: the graph snapshot a view reads, and the model questions and
+      dashboards a report answers.
+    released: From the platform's repository.
+    used_by: [workspace, platform]
+
+  - name: graph-core
+    summary: A model graph's structure, projection, presentation, search and spacing, with no user interface.
+    released: From the platform's repository.
+    used_by: [platform]
+    note: The Portal and the static explorer.
+    planned: The workspace's graph tab.
+
+  - name: graph-engine
+    summary: Lays out a graph with Cytoscape and fCoSE, and exports it as SVG or PNG.
+    released: From the platform's repository.
+    used_by: [platform]
+    note: The Portal and the static explorer.
+    planned: The workspace's graph tab.
+
+  - name: graph-view
+    summary: A Vue component that shows a model graph, with entity search.
+    released: From the platform's repository.
+    used_by: [platform]
+    note: The Portal.
+    planned: The workspace's graph tab.
+
+  - name: capability-map
+    summary: A Vue component that draws capabilities as a nested map, from their recorded hierarchy.
+    released: From the platform's repository.
+    used_by: [workspace, platform]
+
+  - name: report-view
+    summary: A Vue component that shows a report's answer, and exports it as HTML or as an image.
+    released: From the platform's repository.
+    used_by: [workspace, platform]
+
+  - name: metamodel-engine
+    summary: >-
+      Metamodel Studio's authoring engine, typed: its project model, generator, importer and checks.
+    released: From Metamodel Studio's repository, on its own version line.
+    source: https://github.com/linked-archi/metamodel-studio/tree/main/packages/engine
+    note: Metamodel Studio runs the same engine.
+    planned: The workspace's administration screens and the platform's hosted administration.
+
+  - name: diagram-viewport
+    summary: Pan and zoom controls for an SVG architecture diagram.
+    released: From rdf2docs' repository, on its own version line.
+    source: https://github.com/linked-archi/rdf2docs/tree/main/packages/diagram-viewport
+    used_by: [workspace, rdf2docs]
+    note: rdf2docs' sites carry the same script.

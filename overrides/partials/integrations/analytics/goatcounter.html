@@ -1,0 +1,13 @@
+{#- GoatCounter: cookie-free and without personal data, self-hosted beside the other Linked.Archi sites' counters.
+    It loads only on the published host, so local previews, CI builds and the github.io address are not counted. -#}
+{%- set analytics = config.extra.analytics -%}
+<script>
+  (function () {
+    if (location.hostname !== "{{ analytics.host }}") return;
+    var script = document.createElement("script");
+    script.async = true;
+    script.dataset.goatcounter = "{{ analytics.endpoint }}";
+    script.src = "{{ analytics.src }}";
+    document.head.appendChild(script);
+  })();
+</script>
