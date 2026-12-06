@@ -96,6 +96,45 @@ def pins_at(repo: str, ref: str, spec: dict) -> dict[str, str]:
     return pins
 
 
+_repositories: dict[str, dict | None] = {}
+
+
+def public_repository(repo: str) -> dict | None:
+    """GitHub's facts on a repository while it is public; None while it is private or does not exist.
+
+    A private repository answers 404 to anyone without access, and `private: true` to anyone with it, so the site
+    never links a repository its readers cannot open.
+    """
+    if repo not in _repositories:
+        headers = {"User-Agent": "tools.linked.archi site generator"}
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        url = f"https://api.github.com/repos/{repo}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                data = json.loads(response.read())
+            _repositories[repo] = None if data.get("private", True) else data
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                fail(f"{url}: HTTP {error.code}")
+            _repositories[repo] = None
+        except (urllib.error.URLError, TimeoutError) as error:
+            fail(f"{url}: {error}")
+    return _repositories[repo]
+
+
+def resolve(target: str | dict) -> str | None:
+    """A link's address: a URL as given, or a GitHub repository (and a path in it) while the repository is public."""
+    if isinstance(target, str):
+        return target
+    repository = public_repository(target["github"])
+    if not repository:
+        return None
+    url = f"https://github.com/{target['github']}"
+    return f"{url}/tree/{repository['default_branch']}/{target['path']}" if target.get("path") else url
+
+
 def check(catalogue: dict, nav_pages: set[str]) -> None:
     tools = {tool["id"] for tool in catalogue["tools"]}
     packages = {package["name"] for package in catalogue["packages"]}
@@ -109,6 +148,9 @@ def check(catalogue: dict, nav_pages: set[str]) -> None:
         for name in tool.get("used_by", []):
             if name not in tools:
                 fail(f"tool {tool['id']}: used_by names {name}, which is not a tool in catalogue.yml")
+        for link in tool.get("links", []):
+            if not link.get("url") and not link.get("github"):
+                fail(f"tool {tool['id']}: the link {link.get('label')} has neither a url nor a github repository")
         if f"tools/{tool['id']}.md" not in nav_pages:
             fail(f"tool {tool['id']} has no tools/{tool['id']}.md entry in mkdocs.yml's nav")
         npm_release = tool.get("release", {}).get("npm")
@@ -176,8 +218,10 @@ def tool_page(tool: dict, release: dict | None, tools: dict) -> str:
         if release:
             text = text.replace("{version}", release["version"]).replace("{release_url}", release["url"])
         lines += ["## Get it", "", text, ""]
-    if tool.get("links"):
-        lines += ["## Links", ""] + [f"- [{link['label']}]({link['url']})" for link in tool["links"]] + [""]
+    links = [(link["label"], resolve(link.get("url") or link)) for link in tool.get("links", [])]
+    links = [(label, url) for label, url in links if url]
+    if links:
+        lines += ["## Links", ""] + [f"- [{label}]({url})" for label, url in links] + [""]
     return "\n".join(lines)
 
 
@@ -243,8 +287,9 @@ def main() -> None:
         if package.get("planned"):
             facts.append(f"**Planned use:** {package['planned']}")
         facts.append(f"**Released:** {package['released']}")
-        if package.get("source"):
-            facts.append(f"**Source:** [{package['source'].removeprefix('https://')}]({package['source']})")
+        source = resolve(package["source"]) if package.get("source") else None
+        if source:
+            facts.append(f"**Source:** [{source.removeprefix('https://')}]({source})")
         sections += [f"## {SCOPE}{name} {{#{name}}}", "", summary, ""] + [f"- {fact}" for fact in facts] + [""]
     packages_list = "\n".join(rows + ["", as_of, ""] + sections)
 
