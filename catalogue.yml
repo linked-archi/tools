@@ -9,6 +9,10 @@
 # release tags) or `npm` (a package below). `pins` lists the files, read at that release's tag, that name the
 # Linked.Archi packages it uses: package.json files, or `name=version` lines; a pin's `note` is shown with it.
 # `subject` starts the tool page's first sentence when the name alone does not.
+#
+# A link or a package's source may name a GitHub repository instead of a URL, `{github: owner/name, path: ...}`: the
+# site links it only while the repository is public, so a private one gets its link at the first build after it
+# is published.
 
 tools:
   - id: la-gram
@@ -147,6 +151,8 @@ tools:
       Linked.Archi platform. Its diagrams use la-gram's canvas and editing session, and its reports the platform's
       view renderers.
     builds_on: [kernel, la-gram-canvas, la-gram-session, view-contracts, capability-map, report-view, diagram-viewport]
+    links:
+      - {label: Source, github: linked-archi/workspace}
 
   - id: platform
     name: Platform
@@ -161,6 +167,8 @@ tools:
       capability map and the report view.
     builds_on: [la-gram-git]
     publishes: [view-contracts, graph-core, graph-engine, graph-view, capability-map, report-view]
+    links:
+      - {label: Source, github: linked-archi/platform}
 
 packages:
   - name: kernel
@@ -197,11 +205,13 @@ packages:
       The data contracts the view renderers share: the graph snapshot a view reads, and the model questions and
       dashboards a report answers.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/view-contracts}
     used_by: [workspace, platform]
 
   - name: graph-core
     summary: A model graph's structure, projection, presentation, search and spacing, with no user interface.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/graph-core}
     used_by: [platform]
     note: The Portal and the static explorer.
     planned: The workspace's graph tab.
@@ -209,6 +219,7 @@ packages:
   - name: graph-engine
     summary: Lays out a graph with Cytoscape and fCoSE, and exports it as SVG or PNG.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/graph-engine}
     used_by: [platform]
     note: The Portal and the static explorer.
     planned: The workspace's graph tab.
@@ -216,6 +227,7 @@ packages:
   - name: graph-view
     summary: A Vue component that shows a model graph, with entity search.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/graph-view}
     used_by: [platform]
     note: The Portal.
     planned: The workspace's graph tab.
@@ -223,11 +235,13 @@ packages:
   - name: capability-map
     summary: A Vue component that draws capabilities as a nested map, from their recorded hierarchy.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/capability-map}
     used_by: [workspace, platform]
 
   - name: report-view
     summary: A Vue component that shows a report's answer, and exports it as HTML or as an image.
     released: From the platform's repository.
+    source: {github: linked-archi/platform, path: ui/packages/report-view}
     used_by: [workspace, platform]
 
   - name: metamodel-engine
