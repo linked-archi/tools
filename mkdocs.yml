@@ -1,0 +1,92 @@
+site_name: Linked.Archi Tools
+site_url: https://tools.linked.archi/
+site_description: >-
+  The Linked.Archi tools and packages: what each one is for, who uses it, and which versions each release uses.
+# No repo_url: its header widget would call GitHub's API from every visitor's browser. The footer links the source.
+copyright: Linked.Archi
+docs_dir: docs
+site_dir: site
+strict: true
+watch:
+  - generated
+validation:
+  omitted_files: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  custom_dir: overrides
+  # No web fonts: the site loads nothing from a third party.
+  font: false
+  logo: assets/favicon.svg
+  favicon: assets/favicon.svg
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  # The generated tables, written to generated/ by scripts/generate.py before the build. They sit outside docs/:
+  # they are parts of pages, not pages.
+  - pymdownx.snippets:
+      base_path: [generated]
+      check_paths: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  # GoatCounter, self-hosted beside the other Linked.Archi sites' counters: cookie-free and without personal data.
+  # It counts only on `host`, so previews, CI builds and the github.io address stay out of the figures.
+  analytics:
+    provider: goatcounter
+    host: tools.linked.archi
+    endpoint: https://stats-tools.linked.archi/count
+    src: https://stats-tools.linked.archi/count.js
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/linked-archi
+      name: Linked.Archi on GitHub
+    - icon: fontawesome/solid/globe
+      link: https://meta.linked.archi/
+      name: meta.linked.archi
+
+nav:
+  - Overview: index.md
+  - Tools:
+      - tools/la-gram.md
+      - tools/la-gram-git.md
+      - tools/rdf2docs.md
+      - tools/metamodel-studio.md
+      - tools/converters.md
+      - tools/agent-skills.md
+      - tools/workspace.md
+      - tools/platform.md
+  - Packages: packages.md
+  - Compatibility: compatibility.md
