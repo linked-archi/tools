@@ -1,0 +1,258 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://tools.linked.archi/architecture#> .
+
+##  The Linked.Archi tools and the packages they share, as an ArchiMate 4.0 model. The view draws the tools
+##  that use the npm packages; the converters and the agent skills meet the others through the RDF files they
+##  write and read, so they are in the model and in no view.
+
+:model a arch:Model ;
+    skos:prefLabel "Linked.Archi tools and packages"@en ;
+    dcterms:description "The Linked.Archi tools, the packages they share on npm and how each uses the others."@en ;
+    arch:modelConformsToMetamodel am4mm:ArchiMate4 ;
+    arch-vis:hideRelLabels true .
+
+##  Tools
+
+:la-gram a am4:ApplicationComponent ;
+    skos:prefLabel "la-gram"@en .
+
+:la-gram-git a am4:ApplicationComponent ;
+    skos:prefLabel "la-gram-git"@en .
+
+:rdf2docs a am4:ApplicationComponent ;
+    skos:prefLabel "rdf2docs"@en .
+
+:metamodel-studio a am4:ApplicationComponent ;
+    skos:prefLabel "Metamodel Studio"@en .
+
+:workspace a am4:ApplicationComponent ;
+    skos:prefLabel "Workspace"@en .
+
+:platform a am4:ApplicationComponent ;
+    skos:prefLabel "Platform"@en .
+
+:converters a am4:ApplicationComponent ;
+    skos:prefLabel "Converters"@en .
+
+:agent-skills a am4:ApplicationComponent ;
+    skos:prefLabel "Agent skills"@en .
+
+##  Packages on npm, under @linked.archi
+
+:kernel a am4:ApplicationComponent ;
+    skos:prefLabel "kernel"@en .
+
+:la-gram-canvas a am4:ApplicationComponent ;
+    skos:prefLabel "la-gram-canvas"@en .
+
+:la-gram-session a am4:ApplicationComponent ;
+    skos:prefLabel "la-gram-session"@en .
+
+:metamodel-engine a am4:ApplicationComponent ;
+    skos:prefLabel "metamodel-engine"@en .
+
+:diagram-viewport a am4:ApplicationComponent ;
+    skos:prefLabel "diagram-viewport"@en .
+
+:view-contracts a am4:ApplicationComponent ;
+    skos:prefLabel "view-contracts"@en .
+
+:graph-core a am4:ApplicationComponent ;
+    skos:prefLabel "graph-core"@en .
+
+:graph-engine a am4:ApplicationComponent ;
+    skos:prefLabel "graph-engine"@en .
+
+:graph-view a am4:ApplicationComponent ;
+    skos:prefLabel "graph-view"@en .
+
+:capability-map a am4:ApplicationComponent ;
+    skos:prefLabel "capability-map"@en .
+
+:report-view a am4:ApplicationComponent ;
+    skos:prefLabel "report-view"@en .
+
+##  The platform's six view renderers, drawn as one group
+
+:view-renderers a am4:Grouping ;
+    skos:prefLabel "View renderers"@en .
+
+:view-renderers am4:aggregates :view-contracts, :graph-core, :graph-engine, :graph-view, :capability-map,
+    :report-view .
+
+##  Technology
+
+:meta-linked-archi a am4:Node ;
+    skos:prefLabel "meta.linked.archi"@en .
+
+##  Relationships
+
+# la-gram is built from its canvas and its editing session, which it publishes for other applications to
+# embed; Metamodel Studio from its authoring engine.
+:la-gram am4:composedOf :la-gram-canvas, :la-gram-session .
+:metamodel-studio am4:composedOf :metamodel-engine .
+
+# The kernel is the model logic each of them runs; the canvas and the session name it as their peer, and
+# la-gram-git carries it bundled. rdf2docs' renderer is built from the canvas on the kernel.
+:kernel am4:serves :la-gram, :la-gram-git, :workspace, :rdf2docs, :la-gram-canvas, :la-gram-session .
+
+:la-gram-canvas am4:serves :workspace, :rdf2docs .
+:la-gram-session am4:serves :workspace .
+:diagram-viewport am4:serves :workspace, :rdf2docs .
+:view-renderers am4:serves :workspace, :platform .
+
+# The view renderers build on the view contracts, and the graph view on the graph core and engine.
+:view-contracts am4:serves :graph-core, :graph-engine, :graph-view, :capability-map, :report-view .
+:graph-core am4:serves :graph-engine, :graph-view .
+:graph-engine am4:serves :graph-view .
+
+# The platform runs la-gram-git for its editing API.
+:la-gram-git am4:serves :platform .
+
+# The metamodels the kernel loads are published at meta.linked.archi; the kernel carries copies of them.
+:meta-linked-archi am4:serves :kernel .
+
+##  Viewpoint — the tools and the packages they share; it admits what the view draws
+
+:ToolsAndPackagesViewpoint a arch:Viewpoint ;
+    skos:prefLabel "Tools and Packages Viewpoint"@en ;
+    skos:definition "The applications of a suite and the packages they share: which application is built from which package, and which package each one uses."@en ;
+    arch:includesConcept am4:ApplicationComponent, am4:Grouping, am4:Node ;
+    arch:targetsStakeholder am4vp:ApplicationArchitect, am4vp:SolutionArchitect ;
+    arch:viewpointFramesConcern am4vp:ApplicationStructure, am4vp:ApplicationDependencies, am4vp:ImpactOfChange ;
+    arch:viewpointHasPurpose am4vp:Informing ;
+    arch:viewType arch:Diagram .
+
+##  View
+
+:view-tools a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Linked.Archi tools and the packages they share"@en ;
+    arch:viewConformsToViewpoint :ToolsAndPackagesViewpoint .
+
+##  Layout — tools above, the packages they use below, meta.linked.archi under the kernel.
+##
+##  Columns (x):  20         200        380        560          740        920
+##  Tools (y=20):  rdf2docs   la-gram    Workspace  la-gram-git  Platform   Metamodel Studio
+##  Packages:      viewport   canvas     session    kernel       renderers  metamodel-engine   (y=210)
+##  Technology:                                     meta.linked.archi                        (y=330)
+
+:n-rdf2docs a arch-vis:ArchNode ;
+    arch-vis:archElement :rdf2docs ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-la-gram a arch-vis:ArchNode ;
+    arch-vis:archElement :la-gram ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "200.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-workspace a arch-vis:ArchNode ;
+    arch-vis:archElement :workspace ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "380.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-la-gram-git a arch-vis:ArchNode ;
+    arch-vis:archElement :la-gram-git ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-platform a arch-vis:ArchNode ;
+    arch-vis:archElement :platform ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-metamodel-studio a arch-vis:ArchNode ;
+    arch-vis:archElement :metamodel-studio ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-diagram-viewport a arch-vis:ArchNode ;
+    arch-vis:archElement :diagram-viewport ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-la-gram-canvas a arch-vis:ArchNode ;
+    arch-vis:archElement :la-gram-canvas ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "200.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-la-gram-session a arch-vis:ArchNode ;
+    arch-vis:archElement :la-gram-session ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "380.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-kernel a arch-vis:ArchNode ;
+    arch-vis:archElement :kernel ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-view-renderers a arch-vis:ArchNode ;
+    arch-vis:archElement :view-renderers ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-metamodel-engine a arch-vis:ArchNode ;
+    arch-vis:archElement :metamodel-engine ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-meta-linked-archi a arch-vis:ArchNode ;
+    arch-vis:archElement :meta-linked-archi ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+##  Links
+
+:l-viewport-rdf2docs a arch-vis:Link ;
+    arch-vis:source :n-diagram-viewport ; arch-vis:target :n-rdf2docs ; arch-vis:view :view-tools .
+
+:l-canvas-rdf2docs a arch-vis:Link ;
+    arch-vis:source :n-la-gram-canvas ; arch-vis:target :n-rdf2docs ; arch-vis:view :view-tools .
+
+:l-la-gram-canvas a arch-vis:Link ;
+    arch-vis:source :n-la-gram ; arch-vis:target :n-la-gram-canvas ; arch-vis:view :view-tools .
+
+:l-la-gram-session a arch-vis:Link ;
+    arch-vis:source :n-la-gram ; arch-vis:target :n-la-gram-session ; arch-vis:view :view-tools .
+
+:l-kernel-la-gram a arch-vis:Link ;
+    arch-vis:source :n-kernel ; arch-vis:target :n-la-gram ; arch-vis:view :view-tools .
+
+:l-viewport-workspace a arch-vis:Link ;
+    arch-vis:source :n-diagram-viewport ; arch-vis:target :n-workspace ; arch-vis:view :view-tools .
+
+:l-canvas-workspace a arch-vis:Link ;
+    arch-vis:source :n-la-gram-canvas ; arch-vis:target :n-workspace ; arch-vis:view :view-tools .
+
+:l-session-workspace a arch-vis:Link ;
+    arch-vis:source :n-la-gram-session ; arch-vis:target :n-workspace ; arch-vis:view :view-tools .
+
+:l-kernel-workspace a arch-vis:Link ;
+    arch-vis:source :n-kernel ; arch-vis:target :n-workspace ; arch-vis:view :view-tools .
+
+:l-renderers-workspace a arch-vis:Link ;
+    arch-vis:source :n-view-renderers ; arch-vis:target :n-workspace ; arch-vis:view :view-tools .
+
+:l-kernel-la-gram-git a arch-vis:Link ;
+    arch-vis:source :n-kernel ; arch-vis:target :n-la-gram-git ; arch-vis:view :view-tools .
+
+:l-la-gram-git-platform a arch-vis:Link ;
+    arch-vis:source :n-la-gram-git ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
+
+:l-renderers-platform a arch-vis:Link ;
+    arch-vis:source :n-view-renderers ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
+
+:l-studio-engine a arch-vis:Link ;
+    arch-vis:source :n-metamodel-studio ; arch-vis:target :n-metamodel-engine ; arch-vis:view :view-tools .
+
+:l-meta-kernel a arch-vis:Link ;
+    arch-vis:source :n-meta-linked-archi ; arch-vis:target :n-kernel ; arch-vis:view :view-tools .

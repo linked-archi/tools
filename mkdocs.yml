@@ -70,12 +70,18 @@ extra:
     endpoint: https://stats-tools.linked.archi/count
     src: https://stats-tools.linked.archi/count.js
   social:
+    - icon: fontawesome/solid/house
+      link: https://linked.archi/
+      name: linked.archi
+    - icon: fontawesome/solid/book
+      link: https://meta.linked.archi/
+      name: meta.linked.archi
+    - icon: fontawesome/solid/newspaper
+      link: https://pub.linked.archi/
+      name: pub.linked.archi
     - icon: fontawesome/brands/github
       link: https://github.com/linked-archi
       name: Linked.Archi on GitHub
-    - icon: fontawesome/solid/globe
-      link: https://meta.linked.archi/
-      name: meta.linked.archi
 
 nav:
   - Overview: index.md
