@@ -158,8 +158,10 @@ tools:
       Platform model for branch editing and review. It uses the same kernel as la-gram to validate and save models,
       and uses the Platform's view renderers for reporting.
     get: |-
-      From a [source checkout](https://github.com/linked-archi/workspace#develop), use Node 22.12 or later on
-      Node 22, or Node 24 or later, to run the standalone demo.
+      **[Open the Workspace demo](https://app.linked.archi/workspace/)** to explore a sample model in your browser.
+
+      To run the demo locally, follow the [source setup](https://github.com/linked-archi/workspace#develop) and use
+      Node 22.12 or later on Node 22, or Node 24 or later.
 
       ```sh
       npm ci
