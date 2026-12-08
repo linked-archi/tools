@@ -116,11 +116,20 @@ tools:
       Turn ArchiMate, BPMN, PlantUML, Structurizr/C4, Backstage and LeanIX sources into RDF aligned to the
       meta.linked.archi namespaces.
     about: >-
-      Each converter is a jar; one container image carries them all. They write a model's content, views and
-      provenance as named graphs, so models from several sources combine into one dataset.
+      The six converters and the Backstage and LeanIX pullers ship as executable JARs and in one container image.
+      The converters write model content, views and provenance as named graphs so data from several sources can
+      be combined in one dataset.
+    release: {github: linked-archi/converters, tag: v}
+    get: |-
+      ```sh
+      docker pull --platform linux/amd64 ghcr.io/linked-archi/converters:{version}
+      ```
+      [The release]({release_url}) includes TAR and ZIP bundles, all eight JARs, checksums and an `IMAGE_REF`
+      file with the exact container digest. The JARs require Java 25 or later.
     links:
-      - {label: Overview and downloads, url: "https://meta.linked.archi/docs/tools/converters/"}
-      - {label: Documentation, url: "https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/"}
+      - {label: Documentation, url: "https://linked-archi.github.io/converters/"}
+      - {label: Downloads, url: "https://linked-archi.github.io/converters/downloads/"}
+      - {label: Source, github: linked-archi/converters}
 
   - id: agent-skills
     name: Agent skills
@@ -140,19 +149,27 @@ tools:
   - id: workspace
     name: Workspace
     subject: The workspace
-    kind: Embeddable web app
+    kind: Standalone and embeddable web app
     status: In development
     summary: >-
-      Shows a Linked.Archi model as an inventory, fact sheets, reports and diagrams, over the same RDF files
-      la-gram edits.
+      Opens a Linked.Archi model for browsing and editing in an inventory, fact sheets, reports and diagrams.
     about: >-
-      It embeds in a host's page as a custom element or a Vue plugin, and has no backend of its own: its model logic
-      is the kernel's, so a model it saves is one la-gram would save. It opens local RDF files, or a model on a
-      Linked.Archi platform. Its diagrams use la-gram's canvas and editing session, and its reports the platform's
-      view renderers.
+      Run it on its own or embed it as a web component or Vue plugin. It opens local RDF files or connects to a
+      Platform model for branch editing and review. It uses the same kernel as la-gram to validate and save models,
+      and uses the Platform's view renderers for reporting.
+    get: |-
+      From a [source checkout](https://github.com/linked-archi/workspace#develop), use Node 22.12 or later on
+      Node 22, or Node 24 or later, to run the standalone demo.
+
+      ```sh
+      npm ci
+      npm run dev
+      ```
     builds_on: [kernel, la-gram-canvas, la-gram-session, view-contracts, capability-map, report-view, diagram-viewport]
     links:
       - {label: Source, github: linked-archi/workspace}
+      - {label: Embedding guide, url: "https://github.com/linked-archi/workspace/blob/main/docs/embedding.md"}
+      - {label: Connect to the Platform, url: "https://github.com/linked-archi/workspace/blob/main/docs/embedding.md#platform-source"}
 
   - id: platform
     name: Platform
@@ -160,15 +177,21 @@ tools:
     kind: Server and portal
     status: In development
     summary: >-
-      Hosts Linked.Archi models in Git or RDF4J behind a branch-aware editing API: an editor proposes a change, a
-      curator reviews and publishes it, and both tools reload the published version.
+      Imports architecture models into RDF4J for browsing and SHACL validation, and supports branch-based editing,
+      review and publication.
     about: >-
-      Its repository is the source of the shared view renderers: the view contracts, the graph packages, the
-      capability map and the report view.
+      The portal shows relationship graphs, capability maps and reports. Its editing API gives the Workspace
+      access to Git- and RDF4J-backed models for proposing and publishing changes. The Platform repository publishes
+      the shared view contracts and renderers.
+    get: |-
+      Follow the [local development guide](https://github.com/linked-archi/platform/blob/main/docs/local-development.md)
+      to run the portal and RDF4J. Run `make docs` from the source checkout to serve its MkDocs guide locally.
     builds_on: [la-gram-git]
     publishes: [view-contracts, graph-core, graph-engine, graph-view, capability-map, report-view]
     links:
       - {label: Source, github: linked-archi/platform}
+      - {label: Documentation, github: linked-archi/platform, path: docs}
+      - {label: Deployment guide, url: "https://github.com/linked-archi/platform/blob/main/docs/deployment.md"}
 
 packages:
   - name: kernel

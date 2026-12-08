@@ -31,7 +31,7 @@ model that architecture, keep it in Git, bring it in from other notations, publi
 - **Models in Git, checks in CI.** A model is a set of RDF files in a repository. la-gram-git keeps them in one
   canonical form and merges them by element; SHACL shapes check them on every push, and rdf2docs publishes them.
 - **Open source.** The semantic assets are published under CC BY 4.0. la-gram, the kernel, rdf2docs, Metamodel
-  Studio, the workspace, the platform and the agent skills are under the Apache License 2.0.
+  Studio, the converters, the workspace, the platform and the agent skills are under the Apache License 2.0.
 
 The [guide to Linked.Archi](https://meta.linked.archi/docs/guide/what-is-linked-archi/) on meta.linked.archi covers
 the approach in depth.
