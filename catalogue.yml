@@ -78,11 +78,14 @@ tools:
       ```sh
       docker pull ghcr.io/linked-archi/rdf2docs:{version}
       ```
-      [The release]({release_url}) also carries the command line as one jar, `rdf2docs-{version}-all.jar`.
+      Download [rdf2docs-{version}-all.jar](https://github.com/linked-archi/rdf2docs/releases/download/v{version}/rdf2docs-{version}-all.jar)
+      to run the command line on Java 25.
     builds_on: [la-gram-canvas, kernel, diagram-viewport]
     publishes: [diagram-viewport]
     links:
       - {label: Demo, url: "https://linked-archi.github.io/rdf2docs/"}
+      - label: ArchiSurance example
+        url: "https://linked-archi.github.io/rdf2docs/archisurance/plantuml/application-landscape/view/application-communication-baseline/index.html"
       - {label: Source and documentation, url: "https://github.com/linked-archi/rdf2docs"}
 
   - id: metamodel-studio
