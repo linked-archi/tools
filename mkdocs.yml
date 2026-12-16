@@ -92,6 +92,7 @@ nav:
       - tools/metamodel-studio.md
       - tools/converters.md
       - tools/agent-skills.md
+      - tools/linked-archi-authoring.md
       - tools/workspace.md
       - tools/platform.md
   - Packages: packages.md

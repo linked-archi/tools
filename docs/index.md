@@ -52,6 +52,8 @@ How they work together:
   la-gram's canvas.
 - **Querying.** The [agent skills](tools/agent-skills.md) let a coding agent query a model with tested SPARQL
   templates.
+- **Authoring.** [linked-archi-authoring](tools/linked-archi-authoring.md) lets a coding agent add elements,
+  relationships and views to a model as la-gram writes them, for a person to approve.
 - **Working as a team.** The [workspace](tools/workspace.md) shows a model as an inventory, fact sheets, reports and
   diagrams, and the [platform](tools/platform.md) hosts models for review and publication.
 
