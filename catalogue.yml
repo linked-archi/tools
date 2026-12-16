@@ -54,7 +54,7 @@ tools:
       docker pull ghcr.io/linked-archi/la-gram-git:{version}
       ```
     builds_on: [kernel]
-    used_by: [platform]
+    used_by: [platform, linked-archi-authoring]
     links:
       - {label: In CI, url: "https://app.linked.archi/la-gram/docs/reference/la-gram-git-ci/"}
       - {label: Container image, url: "https://app.linked.archi/la-gram/docs/reference/container-image/"}
@@ -153,6 +153,29 @@ tools:
       - {label: Overview, url: "https://meta.linked.archi/docs/tools/apm/"}
       - {label: Source, url: "https://github.com/linked-archi/linked-archi-apm"}
 
+  - id: linked-archi-authoring
+    name: linked-archi-authoring
+    kind: Skills for coding agents
+    summary: >-
+      Lets a coding agent add elements, relationships and views to a Linked.Archi model as la-gram writes them,
+      each change checked with la-gram-git before the file is touched.
+    about: >-
+      Its two skills install with APM, the agent package manager. linked-archi-model says what names could mean in a
+      model, and adds elements and relationships from a short spec; linked-archi-view draws them in a view, placing in
+      rows, by the metamodel's layers, the boxes a spec gives no place. What they add is marked Proposed, for a person
+      to approve in la-gram, and records what it was derived from: a decision record, lines of a document or a moment
+      in a recording.
+    release: {github: linked-archi/linked-archi-authoring, tag: v}
+    get: |-
+      ```sh
+      apm install linked-archi/linked-archi-authoring#v{version}
+      ```
+      The skills run on Python 3.10 or newer, with pyoxigraph and PyYAML, and run la-gram-git on Node.js 20 or newer.
+    builds_on: [la-gram-git]
+    links:
+      - {label: Source and documentation, github: linked-archi/linked-archi-authoring}
+      - {label: Changes, github: linked-archi/linked-archi-authoring, path: CHANGELOG.md}
+
   - id: workspace
     name: Workspace
     subject: The workspace
@@ -217,7 +240,7 @@ packages:
     tool: la-gram-git
     released: From la-gram's repository, on its own version line.
     source: https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-git
-    used_by: [platform]
+    used_by: [platform, linked-archi-authoring]
     note: And CI pipelines, through its templates.
 
   - name: la-gram-canvas
