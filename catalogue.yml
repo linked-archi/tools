@@ -96,17 +96,21 @@ tools:
       viewpoints, notation and manifest.
     about: >-
       It runs in the browser with nothing to install, and as the `la-studio` command. What it generates is checked
-      by loading it through the kernel, so la-gram reads what the metamodel's author designed. Its authoring engine
-      is published on its own.
+      by loading it through the kernel, so la-gram reads what the metamodel's author designed. A web application can
+      frame its page, so that its users make an extension of a metamodel it serves and the application takes the
+      documents generated. Its authoring engine is published on its own.
     release: {github: linked-archi/metamodel-studio, tag: v}
     pins: [{path: package.json, note: for its checks}]
     get: |-
       ```sh
-      npm install --global https://github.com/linked-archi/metamodel-studio/releases/download/v{version}/linked-archi-metamodel-studio-{version}.tgz
+      npm install --global @linked.archi/metamodel-studio@{version}
       la-studio serve
       ```
+
+      [The release]({release_url}) has the same package, and the page as a zip to open from disk or put on a
+      static host.
     builds_on: [kernel]
-    publishes: [metamodel-engine]
+    publishes: [metamodel-studio, metamodel-engine]
     links:
       - {label: Open the demo, url: "https://linked-archi.github.io/metamodel-studio/"}
       - {label: Source and documentation, url: "https://github.com/linked-archi/metamodel-studio"}
@@ -272,13 +276,21 @@ packages:
     source: {github: linked-archi/platform, path: ui/packages/report-view}
     used_by: [workspace, platform]
 
+  - name: metamodel-studio
+    summary: >-
+      Metamodel Studio in one package: the `la-studio` command, its engine for Node, its page, and the messages
+      between the page and an application that frames it.
+    tool: metamodel-studio
+    released: With Metamodel Studio, under its version.
+    source: https://github.com/linked-archi/metamodel-studio
+    planned: The workspace's Administration, to edit extensions of the metamodels a workspace serves.
+
   - name: metamodel-engine
     summary: >-
       Metamodel Studio's authoring engine, typed: its project model, generator, importer and checks.
     released: From Metamodel Studio's repository, on its own version line.
     source: https://github.com/linked-archi/metamodel-studio/tree/main/packages/engine
     note: Metamodel Studio runs the same engine.
-    planned: The workspace's administration screens and the platform's hosted administration.
 
   - name: diagram-viewport
     summary: Pan and zoom controls for an SVG architecture diagram.
