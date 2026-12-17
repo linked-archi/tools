@@ -62,9 +62,9 @@ How they work together:
 The tools share their model logic and their user interface through packages on npm. The view below is an
 ArchiMate 4.0 model of them: the tools above, the packages they use below.
 
-[![An ArchiMate 4.0 view: rdf2docs, la-gram, the workspace, la-gram-git, the platform and Metamodel Studio above; the diagram viewport, la-gram's canvas and session, the kernel, the view renderers and the metamodel engine below; meta.linked.archi under the kernel. la-gram is composed of its canvas and session, Metamodel Studio of its engine; the kernel serves la-gram, la-gram-git and the workspace; the workspace uses the canvas, the session, the viewport, the kernel and the view renderers.](architecture/linked-archi-tools.svg)](architecture/linked-archi-tools.svg)
+[![An ArchiMate 4.0 view: rdf2docs, la-gram, the workspace, linked-archi-authoring, la-gram-git, the platform and Metamodel Studio above; the diagram viewport, la-gram's canvas and session, the kernel, the view renderers and the metamodel engine below; meta.linked.archi under the kernel. la-gram is composed of its canvas and session, Metamodel Studio of its engine; the kernel serves la-gram, la-gram-git and the workspace; la-gram-git serves linked-archi-authoring and the platform; the workspace uses the canvas, the session, the viewport, the kernel and the view renderers.](architecture/linked-archi-tools.svg)](architecture/linked-archi-tools.svg)
 
-*Six tools, and the packages that let each one reuse what another built.*
+*Seven tools, and the packages that let each one reuse what another built.*
 
 <small>[View source model](architecture/linked-archi-tools.ttl) · [Try it out ▶](https://meta.linked.archi/docs/demos/playground-ttl.html?ttl=https://tools.linked.archi/architecture/linked-archi-tools.ttl){:target="_blank"}</small>
 
@@ -75,6 +75,8 @@ ArchiMate 4.0 model of them: the tools above, the packages they use below.
 - **The workspace** also uses the platform's view renderers for its reports and capability map, and rdf2docs'
   diagram viewport for panning and zooming, the same controls rdf2docs' own pages have.
 - **The platform** runs la-gram-git for its editing API, and its Portal uses the same view renderers.
+- **linked-archi-authoring**'s skills run la-gram-git to lay out each model file they write as la-gram saves it,
+  and to check it.
 - **Metamodel Studio** is built from its authoring engine, published for other applications to author metamodels
   with.
 

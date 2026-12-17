@@ -45,6 +45,9 @@
 :agent-skills a am4:ApplicationComponent ;
     skos:prefLabel "Agent skills"@en .
 
+:linked-archi-authoring a am4:ApplicationComponent ;
+    skos:prefLabel "linked-archi-authoring"@en .
+
 ##  Packages on npm, under @linked.archi
 
 :kernel a am4:ApplicationComponent ;
@@ -114,8 +117,9 @@
 :graph-core am4:serves :graph-engine, :graph-view .
 :graph-engine am4:serves :graph-view .
 
-# The platform runs la-gram-git for its editing API.
-:la-gram-git am4:serves :platform .
+# The platform runs la-gram-git for its editing API, and linked-archi-authoring's skills to lay out and check
+# each model file they write.
+:la-gram-git am4:serves :platform, :linked-archi-authoring .
 
 # The metamodels the kernel loads are published at meta.linked.archi; the kernel carries copies of them.
 :meta-linked-archi am4:serves :kernel .
@@ -140,10 +144,11 @@
 
 ##  Layout — tools above, the packages they use below, meta.linked.archi under the kernel.
 ##
-##  Columns (x):  20         200        380        560          740        920
-##  Tools (y=20):  rdf2docs   la-gram    Workspace  la-gram-git  Platform   Metamodel Studio
-##  Packages:      viewport   canvas     session    kernel       renderers  metamodel-engine   (y=210)
-##  Technology:                                     meta.linked.archi                        (y=330)
+##  Columns (x):  20         200        380        560                     740          920        1100
+##  Tools (y=20):  rdf2docs   la-gram    Workspace  linked-archi-authoring  la-gram-git  Platform   Metamodel Studio
+##  Packages:      viewport   canvas     session                            kernel       renderers  metamodel-engine
+##                                                                                                         (y=210)
+##  Technology:                                                             meta.linked.archi                (y=330)
 
 :n-rdf2docs a arch-vis:ArchNode ;
     arch-vis:archElement :rdf2docs ; arch-vis:view :view-tools ;
@@ -160,19 +165,24 @@
     arch-vis:bounds-x "380.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
+:n-linked-archi-authoring a arch-vis:ArchNode ;
+    arch-vis:archElement :linked-archi-authoring ; arch-vis:view :view-tools ;
+    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
 :n-la-gram-git a arch-vis:ArchNode ;
     arch-vis:archElement :la-gram-git ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-platform a arch-vis:ArchNode ;
     arch-vis:archElement :platform ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-metamodel-studio a arch-vis:ArchNode ;
     arch-vis:archElement :metamodel-studio ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-x "1100.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-diagram-viewport a arch-vis:ArchNode ;
@@ -192,22 +202,22 @@
 
 :n-kernel a arch-vis:ArchNode ;
     arch-vis:archElement :kernel ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-view-renderers a arch-vis:ArchNode ;
     arch-vis:archElement :view-renderers ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-metamodel-engine a arch-vis:ArchNode ;
     arch-vis:archElement :metamodel-engine ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "920.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
+    arch-vis:bounds-x "1100.0"^^xsd:double ; arch-vis:bounds-y "210.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 :n-meta-linked-archi a arch-vis:ArchNode ;
     arch-vis:archElement :meta-linked-archi ; arch-vis:view :view-tools ;
-    arch-vis:bounds-x "560.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
+    arch-vis:bounds-x "740.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
     arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
 
 ##  Links
@@ -247,6 +257,9 @@
 
 :l-la-gram-git-platform a arch-vis:Link ;
     arch-vis:source :n-la-gram-git ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
+
+:l-la-gram-git-authoring a arch-vis:Link ;
+    arch-vis:source :n-la-gram-git ; arch-vis:target :n-linked-archi-authoring ; arch-vis:view :view-tools .
 
 :l-renderers-platform a arch-vis:Link ;
     arch-vis:source :n-view-renderers ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
