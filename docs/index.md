@@ -30,8 +30,9 @@ model that architecture, keep it in Git, bring it in from other notations, publi
   Neither la-gram nor the workspace has a language's rules in its code: they come from the metamodel.
 - **Models in Git, checks in CI.** A model is a set of RDF files in a repository. la-gram-git keeps them in one
   canonical form and merges them by element; SHACL shapes check them on every push, and rdf2docs publishes them.
-- **Open source.** The semantic assets are published under CC BY 4.0. la-gram, the kernel, rdf2docs, Metamodel
-  Studio, the converters, the workspace, the platform and the agent skills are under the Apache License 2.0.
+- **Open source.** The semantic assets are published under CC BY 4.0. la-gram, the kernel, rdf2docs, la-generate,
+  Metamodel Studio, the converters, the workspace, the platform and the agent skills are under the Apache
+  License 2.0.
 
 The [guide to Linked.Archi](https://meta.linked.archi/docs/guide/what-is-linked-archi/) on meta.linked.archi covers
 the approach in depth.
@@ -49,7 +50,8 @@ How they work together:
 - **From other notations.** The [converters](tools/converters.md) bring ArchiMate, BPMN, PlantUML, Structurizr/C4,
   Backstage and LeanIX models into RDF.
 - **Publishing.** [rdf2docs](tools/rdf2docs.md) turns a model into a documentation site, its views drawn by
-  la-gram's canvas.
+  la-gram's canvas, and [la-generate](tools/la-generate.md) writes the documents its metamodel's deliverable
+  templates define, each section answering its concerns with questions asked of the model.
 - **Querying.** The [agent skills](tools/agent-skills.md) let a coding agent query a model with tested SPARQL
   templates.
 - **Authoring.** [linked-archi-authoring](tools/linked-archi-authoring.md) lets a coding agent add elements,
@@ -80,8 +82,8 @@ ArchiMate 4.0 model of them: the tools above, the packages they use below.
 - **Metamodel Studio** is built from its authoring engine, published for other applications to author metamodels
   with.
 
-The converters and the agent skills are in the model and in no view: they meet the other tools through the RDF files
-they write and read. [Packages](packages.md) says what each package does and who uses it, and
+The converters, la-generate and the agent skills are in the model and in no view: they meet the other tools through
+the RDF files they write and read. [Packages](packages.md) says what each package does and who uses it, and
 [Compatibility](compatibility.md) lists the versions each release uses.
 
 ## Linked.Archi elsewhere

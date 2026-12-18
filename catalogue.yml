@@ -88,6 +88,42 @@ tools:
         url: "https://linked-archi.github.io/rdf2docs/archisurance/plantuml/application-landscape/view/application-communication-baseline/index.html"
       - {label: Source and documentation, url: "https://github.com/linked-archi/rdf2docs"}
 
+  - id: la-generate
+    name: la-generate
+    kind: Document generator, on the command line
+    summary: >-
+      Writes architecture documents from a Linked.Archi model in RDF, by the deliverable templates its metamodel
+      publishes: each section answers the concerns it names with questions asked of the model.
+    about: >-
+      It writes Markdown, HTML and a structured JSON result, on Java, with no network. Its distribution holds the
+      definitions of Linked.Archi Core and of ArchiMate 3.2 and 4.0 with their deliverable templates, viewpoints and
+      questions, among them an Architecture Definition Document, a Solution Design Document and a Change Impact
+      Assessment, and the Architecture Decisions extension for a model that keeps decision records. A document opens
+      with what it was made from, and the same request gives the same bytes. It is complete when each viewpoint its
+      template requires has a view; otherwise it is refused, or written as a marked draft on request. A review can
+      be issued for one project of a shared model.
+    release: {github: linked-archi/la-generate, tag: v}
+    get: |-
+      Download [la-generate-{version}.zip](https://github.com/linked-archi/la-generate/releases/download/v{version}/la-generate-{version}.zip)
+      and [SHA256SUMS](https://github.com/linked-archi/la-generate/releases/download/v{version}/SHA256SUMS) into one
+      directory, check the ZIP, unpack it and put its `bin` directory on `PATH`. It runs on Java 25 and needs
+      nothing else.
+
+      ```sh
+      sha256sum --check --ignore-missing SHA256SUMS
+      unzip la-generate-{version}.zip -d "$HOME/tools"
+      export PATH="$HOME/tools/la-generate-{version}/bin:$PATH"
+      la-generate --version
+      ```
+
+      On macOS the check is `shasum -a 256 --check --ignore-missing SHA256SUMS`. [The release]({release_url}) also
+      has `la-generate-{version}-all.jar`, one file to run with `java -jar`.
+    links:
+      - {label: Documentation, url: "https://linked-archi.github.io/la-generate/"}
+      - {label: Your first document, url: "https://linked-archi.github.io/la-generate/first-document/"}
+      - {label: Release notes, url: "https://linked-archi.github.io/la-generate/changelog/"}
+      - {label: Source, github: linked-archi/la-generate}
+
   - id: metamodel-studio
     name: Metamodel Studio
     kind: Metamodel designer, in the browser and on the command line

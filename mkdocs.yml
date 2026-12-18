@@ -89,6 +89,7 @@ nav:
       - tools/la-gram.md
       - tools/la-gram-git.md
       - tools/rdf2docs.md
+      - tools/la-generate.md
       - tools/metamodel-studio.md
       - tools/converters.md
       - tools/agent-skills.md
