@@ -39,25 +39,12 @@ the approach in depth.
 
 ## Tools
 
+The tools are listed by what they are for, and each category says how its tools work together.
+
 --8<-- "tools-list.md"
 
-How they work together:
-
-- **Designing a metamodel.** [Metamodel Studio](tools/metamodel-studio.md) designs a metamodel and generates the
-  ontology, shapes, taxonomy, viewpoints and notation the other tools read.
-- **Modelling.** [la-gram](tools/la-gram.md) draws and edits models against a metamodel, checking each change.
-- **Models in Git.** [la-gram-git](tools/la-gram-git.md) checks, rewrites and merges model files in Git and in CI.
-- **From other notations.** The [converters](tools/converters.md) bring ArchiMate, BPMN, PlantUML, Structurizr/C4,
-  Backstage and LeanIX models into RDF.
-- **Publishing.** [rdf2docs](tools/rdf2docs.md) turns a model into a documentation site, its views drawn by
-  la-gram's canvas, and [la-generate](tools/la-generate.md) writes the documents its metamodel's deliverable
-  templates define, each section answering its concerns with questions asked of the model.
-- **Querying.** The [agent skills](tools/agent-skills.md) let a coding agent query a model with tested SPARQL
-  templates.
-- **Authoring.** [linked-archi-authoring](tools/linked-archi-authoring.md) lets a coding agent add elements,
-  relationships and views to a model as la-gram writes them, for a person to approve.
-- **Working as a team.** The [workspace](tools/workspace.md) shows a model as an inventory, fact sheets, reports and
-  diagrams, and the [platform](tools/platform.md) hosts models for review and publication.
+[Guides and articles](reading.md) lists what to read about them: guides on meta.linked.archi and articles on
+pub.linked.archi, by the same categories.
 
 ## Architecture
 

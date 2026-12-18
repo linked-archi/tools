@@ -83,18 +83,25 @@ extra:
       link: https://github.com/linked-archi
       name: Linked.Archi on GitHub
 
+# The tools, by the categories of catalogue.yml: scripts/generate.py stops when a section and a category differ.
 nav:
   - Overview: index.md
-  - Tools:
+  - Modelling:
       - tools/la-gram.md
       - tools/la-gram-git.md
+      - tools/metamodel-studio.md
+  - Converting:
+      - tools/converters.md
+  - Publishing:
       - tools/rdf2docs.md
       - tools/la-generate.md
-      - tools/metamodel-studio.md
-      - tools/converters.md
+  - Coding agents:
       - tools/agent-skills.md
       - tools/linked-archi-authoring.md
+  - Teams:
       - tools/workspace.md
       - tools/platform.md
-  - Packages: packages.md
-  - Compatibility: compatibility.md
+  - Reference:
+      - Packages: packages.md
+      - Compatibility: compatibility.md
+      - Guides and articles: reading.md

@@ -13,11 +13,212 @@
 # A link or a package's source may name a GitHub repository instead of a URL, `{github: owner/name, path: ...}`: the
 # site links it only while the repository is public, so a private one gets its link at the first build after it
 # is published.
+#
+# Categories: what a tool is for. Every tool names one (`category`), and the menu, the home page and the Guides and
+# articles page list the tools by category, in the order given here. A category's `about` says which of its tools
+# does what.
+#
+# Reading: guides on meta.linked.archi and articles on pub.linked.archi that explain what a tool works on, or why
+# it works as it does. Each is described once, under `reading`, and a tool or a category lists the ones that
+# concern it by their key. A tool's page shows its own and its category's. An `about` says what the page covers,
+# as a phrase: the site starts it with a capital and ends it with a full stop.
+#
+# A tool page's licence is read from npm, or from GitHub: from the repository of the tool's release, or else from
+# the first of its links that names a repository.
+
+categories:
+  - id: modelling
+    name: Modelling
+    about: >-
+      la-gram draws and edits a model against a metamodel and checks each change. la-gram-git checks, rewrites and
+      merges the model's files in Git and in CI. Metamodel Studio designs the metamodel itself, and generates the
+      ontology, shapes, taxonomy, viewpoints and notation the other tools read.
+    reading: [modelling-languages]
+
+  - id: converting
+    name: Converting
+    about: >-
+      The converters bring ArchiMate, BPMN, PlantUML, Structurizr/C4, Backstage and LeanIX models into RDF. Each
+      source becomes named graphs with their provenance, so that models from several tools combine in one dataset.
+    reading: [tools-on-meta]
+
+  - id: publishing
+    name: Publishing
+    about: >-
+      rdf2docs turns a model into a documentation site to browse, with a page for every element, relationship and
+      view, the views drawn by la-gram's canvas. la-generate writes the documents its metamodel's deliverable
+      templates define, each section answering its concerns with questions asked of the model.
+
+  - id: agents
+    name: Coding agents
+    about: >-
+      Skills that install with APM, the agent package manager. The agent skills let a coding agent query a model
+      with tested SPARQL templates. linked-archi-authoring lets it add elements, relationships and views to a model
+      as la-gram writes them, for a person to approve.
+    reading: [sealing-the-pipes, rediscovery]
+
+  - id: teams
+    name: Teams
+    about: >-
+      The workspace shows a model as an inventory, fact sheets, reports and diagrams, on its own or embedded in
+      another application. The platform hosts models for review and publication, and gives the workspace its
+      editing API. Both are in development.
+    reading: [use-cases]
+
+reading:
+  la-gram-on-meta:
+    title: la-gram, the Linked.Archi Modeller
+    url: https://meta.linked.archi/docs/tools/la-gram/
+    about: >-
+      how la-gram reads a metamodel as data, validates while you draw and writes the same graphs and IRIs as the
+      converters
+  la-gram-git-on-meta:
+    title: "la-gram: Git and CI"
+    url: https://meta.linked.archi/docs/tools/la-gram/#git-and-ci
+    about: >-
+      what la-gram-git's `check` and `diff` say of a change on a pull or merge request, and how model files merge
+      by element
+  rdf-first-authoring:
+    title: "Authoring at the Start of the Chain: RDF-First Models with la-gram"
+    url: https://pub.linked.archi/posts/rdf-first-authoring-with-la-gram/
+    about: >-
+      why to author a model in RDF, where the SHACL and SPARQL checks that follow a conversion run while the model
+      is drawn, in Git and in CI
+  modelling-languages:
+    title: Modelling Languages Guide
+    url: https://meta.linked.archi/docs/guide/modeling-languages-guide/
+    about: >-
+      the modelling languages published as ontologies, among them ArchiMate, C4, Backstage, BPMN, UML, LeanIX and
+      EDGY, and how to choose and combine them
+  archimate-4-primer:
+    title: ArchiMate 4.0 Primer and Modelling Guide
+    url: https://meta.linked.archi/docs/guide/archimate/archimate-4.0-modeling-guide/
+    about: >-
+      authoring an ArchiMate 4.0 model with the Linked.Archi assets: the element hierarchy, validation, derivation
+      rules and viewpoints, in a worked example
+  visual-notation:
+    title: Visual Notation and Palette Generation Guide
+    url: https://meta.linked.archi/docs/guide/visual-notation-guide/
+    about: >-
+      how a metamodel publishes its shapes, colours, icons and palettes as data for a modelling tool to draw with
+  iri-minting:
+    title: IRI Minting
+    url: https://meta.linked.archi/docs/guide/iri-minting/
+    about: >-
+      the IRI layout every Linked.Archi tool mints for model data, and how a static site answers at each IRI
+  validation:
+    title: Validate Architecture Models with SHACL
+    url: https://meta.linked.archi/docs/guide/validation/
+    about: >-
+      SHACL shapes for architecture models: constraint types, severity levels, checks in CI and governance profiles
+      of your own
+  architecture-as-code:
+    title: Semantic Architecture as Code
+    url: https://meta.linked.archi/docs/guide/semantic-architecture-as-code/
+    about: Turtle files in Git, review by pull request and SHACL checks in a pipeline
+  metamodel-quick-start:
+    title: Build Your Own Architecture Metamodel
+    url: https://meta.linked.archi/docs/guide/quick-start/
+    about: >-
+      the parts of a metamodel made by hand, from the ontology through the SHACL shapes to the taxonomy
+  build-your-own-metamodel:
+    title: Build Your Own ArchiMate Metamodel and Content Framework
+    url: https://meta.linked.archi/docs/practice/build-your-own-metamodel/
+    about: >-
+      extending ArchiMate 4.0 with an organization's own concepts, from element types through validation to
+      document generation
+  extensions:
+    title: Extensions Guide
+    url: https://meta.linked.archi/docs/guide/extensions-guide/
+    about: >-
+      modules that add to any metamodel, among them architecture decisions, governance processes and quality
+      attributes
+  minimal-owl-and-shacl:
+    title: "Minimal OWL + SHACL in meta.linked.archi: A Tool-Friendly Modeling Profile"
+    url: https://pub.linked.archi/posts/minimal-owl-shacl-profile-meta-linked-archi/
+    about: the profile a Linked.Archi ontology keeps to, with OWL kept light and constraints said in SHACL
+  custom-relationship-types:
+    title: Custom Relationship Types on ArchiMate 4, without Losing the Predicate
+    url: https://pub.linked.archi/posts/custom-archimate-relationship-types/
+    about: >-
+      a relationship type ArchiMate 4 lacks, made by specializing Serving in three declarations that keep
+      ArchiMate's validation and traversal
+  converters-on-meta:
+    title: Linked.Archi Converters
+    url: https://meta.linked.archi/docs/tools/converters/
+    about: the converters one by one, their output conventions and the provenance they record
+  tools-on-meta:
+    title: Linked.Archi Tools
+    url: https://meta.linked.archi/docs/tools/
+    about: >-
+      the toolchain end to end, and how the named graphs of several sources combine in one dataset without being
+      flattened
+  bridging-silos:
+    title: Bridging Architecture Silos
+    url: https://meta.linked.archi/docs/guide/how-linked-archi-bridges-the-gap/
+    about: >-
+      how ArchiMate, Backstage and BPMN sources join in one graph that can be queried, each keeping what it means
+  capture-wall:
+    title: The Capture Wall
+    url: https://pub.linked.archi/posts/the-capture-wall/
+    about: >-
+      why architecture knowledge is lost at the point of entry, and why what machines already know is converted,
+      not captured again
+  deliverable-templates:
+    title: Deliverable Templates and Document Generation
+    url: https://meta.linked.archi/docs/guide/deliverable-templates/
+    about: >-
+      how a document is defined as sections that answer stakeholder concerns by asking questions of the model
+  deliverable-generator-spec:
+    title: Deliverable Generator, Tool Specification
+    url: https://meta.linked.archi/docs/guide/deliverable-generator-spec/
+    about: >-
+      the specification la-generate implements: how templates, viewpoints, model questions, SPARQL and Handlebars
+      combine into a document
+  agent-skills-on-meta:
+    title: Linked.Archi Agent Skills (APM)
+    url: https://meta.linked.archi/docs/tools/apm/
+    about: the six skills, the template catalogue and the way from a question to a cited answer
+  conversational-analysis:
+    title: Ontology-Guided Conversational Analysis
+    url: https://meta.linked.archi/docs/guide/ontology-guided-conversational-analysis/
+    about: >-
+      how a question in plain language becomes a cited answer: the profile, the template catalogue and the refusal
+      that keeps an empty result from reading as a finding
+  knowledge-pipeline:
+    title: Enterprise Architecture Knowledge Pipeline
+    url: https://meta.linked.archi/docs/guide/enterprise-architecture-knowledge-pipeline/
+    about: >-
+      how a finding from a query returns to the graph through an authored artifact that can be reviewed and revoked
+  human-in-the-loop:
+    title: Architecture Needs a Human in the Loop, Even When It Slows Us Down
+    url: https://pub.linked.archi/posts/architecture-human-in-the-loop/
+    about: >-
+      what validation settles in a model an agent drafted, and what is left for the architect who approves it
+  sealing-the-pipes:
+    title: Sealing the Knowledge-Leaking Pipes
+    url: https://pub.linked.archi/posts/knowledge-graph-ai-memory-curation-context/
+    about: >-
+      how the reasoning behind a decision is kept: AI drafts the record, the people who decided confirm it, and a
+      knowledge graph brings it back as context
+  rediscovery:
+    title: Rediscovery Does Not Scale
+    url: https://pub.linked.archi/posts/rediscovery-does-not-scale/
+    about: >-
+      what an architecture practice hands AI as context, and why it has to curate knowledge rather than documents
+  use-cases:
+    title: Use Cases
+    url: https://meta.linked.archi/docs/guide/use-cases/
+    about: >-
+      queries across sources, portfolio rationalization, decision traceability, governance checks and analysis
+      with AI
 
 tools:
   - id: la-gram
     name: la-gram
     kind: Modeller, in the browser and on the desktop
+    category: modelling
+    reading: [la-gram-on-meta, rdf-first-authoring, archimate-4-primer, visual-notation, iri-minting]
     summary: >-
       Models architecture in RDF against the published Linked.Archi metamodels, and checks every change against
       them while the model is drawn.
@@ -40,6 +241,8 @@ tools:
   - id: la-gram-git
     name: la-gram-git
     kind: Command line and container image
+    category: modelling
+    reading: [la-gram-git-on-meta, rdf-first-authoring, validation, architecture-as-code]
     summary: >-
       Checks la-gram's models in Git, rewrites them as la-gram writes them, compares them by element and merges
       them, on the command line and in CI.
@@ -63,6 +266,8 @@ tools:
   - id: rdf2docs
     name: rdf2docs
     kind: Documentation generator
+    category: publishing
+    reading: [iri-minting]
     summary: >-
       Generates a documentation site from a Linked.Archi model in RDF: a page at the IRI of every element,
       relationship and view, with the views drawn in their notation.
@@ -91,6 +296,8 @@ tools:
   - id: la-generate
     name: la-generate
     kind: Document generator, on the command line
+    category: publishing
+    reading: [deliverable-templates, deliverable-generator-spec, extensions]
     summary: >-
       Writes architecture documents from a Linked.Archi model in RDF, by the deliverable templates its metamodel
       publishes: each section answers the concerns it names with questions asked of the model.
@@ -127,6 +334,8 @@ tools:
   - id: metamodel-studio
     name: Metamodel Studio
     kind: Metamodel designer, in the browser and on the command line
+    category: modelling
+    reading: [metamodel-quick-start, build-your-own-metamodel, extensions, visual-notation, minimal-owl-and-shacl, custom-relationship-types]
     summary: >-
       Designs a Linked.Archi metamodel and generates its asset set: ontology, SHACL shapes, SKOS taxonomy,
       viewpoints, notation and manifest.
@@ -155,6 +364,8 @@ tools:
     name: Converters
     subject: The converters
     kind: Command lines and container image
+    category: converting
+    reading: [converters-on-meta, bridging-silos, capture-wall]
     summary: >-
       Turn ArchiMate, BPMN, PlantUML, Structurizr/C4, Backstage and LeanIX sources into RDF aligned to the
       meta.linked.archi namespaces.
@@ -178,6 +389,8 @@ tools:
     name: Agent skills
     subject: The agent skills
     kind: Skills for coding agents
+    category: agents
+    reading: [agent-skills-on-meta, conversational-analysis, knowledge-pipeline]
     summary: >-
       Give a coding agent the conventions of a Linked.Archi graph and a tested library of SPARQL templates, to
       query and investigate a model.
@@ -186,12 +399,13 @@ tools:
     release: {github: linked-archi/linked-archi-apm, tag: v}
     links:
       - {label: Documentation, url: "https://linked-archi.github.io/linked-archi-apm/"}
-      - {label: Overview, url: "https://meta.linked.archi/docs/tools/apm/"}
       - {label: Source, url: "https://github.com/linked-archi/linked-archi-apm"}
 
   - id: linked-archi-authoring
     name: linked-archi-authoring
     kind: Skills for coding agents
+    category: agents
+    reading: [human-in-the-loop]
     summary: >-
       Lets a coding agent add elements, relationships and views to a Linked.Archi model as la-gram writes them,
       each change checked with la-gram-git before the file is touched.
@@ -216,6 +430,7 @@ tools:
     name: Workspace
     subject: The workspace
     kind: Standalone and embeddable web app
+    category: teams
     status: In development
     summary: >-
       Opens a Linked.Archi model for browsing and editing in an inventory, fact sheets, reports and diagrams.
@@ -243,6 +458,8 @@ tools:
     name: Platform
     subject: The platform
     kind: Server and portal
+    category: teams
+    reading: [validation, bridging-silos]
     status: In development
     summary: >-
       Imports architecture models into RDF4J for browsing and SHACL validation, and supports branch-based editing,
