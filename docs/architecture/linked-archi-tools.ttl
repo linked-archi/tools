@@ -10,8 +10,8 @@
 @prefix :         <https://tools.linked.archi/architecture#> .
 
 ##  The Linked.Archi tools and the packages they share, as an ArchiMate 4.0 model. The view draws the tools
-##  that use the npm packages; the converters and the agent skills meet the others through the RDF files they
-##  write and read, so they are in the model and in no view.
+##  that use the npm packages; the converters, la-generate and the agent skills meet the others through the RDF
+##  files they write and read, so they are in the model and in no view.
 
 :model a arch:Model ;
     skos:prefLabel "Linked.Archi tools and packages"@en ;
@@ -29,6 +29,9 @@
 
 :rdf2docs a am4:ApplicationComponent ;
     skos:prefLabel "rdf2docs"@en .
+
+:la-generate a am4:ApplicationComponent ;
+    skos:prefLabel "la-generate"@en .
 
 :metamodel-studio a am4:ApplicationComponent ;
     skos:prefLabel "Metamodel Studio"@en .
@@ -121,8 +124,9 @@
 # each model file they write.
 :la-gram-git am4:serves :platform, :linked-archi-authoring .
 
-# The metamodels the kernel loads are published at meta.linked.archi; the kernel carries copies of them.
-:meta-linked-archi am4:serves :kernel .
+# The metamodels the kernel loads are published at meta.linked.archi; the kernel carries copies of them, and
+# la-generate copies of the ones it writes documents for, with their deliverable templates and questions.
+:meta-linked-archi am4:serves :kernel, :la-generate .
 
 ##  Viewpoint — the tools and the packages they share; it admits what the view draws
 

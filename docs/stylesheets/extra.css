@@ -30,3 +30,11 @@
 .md-header {
   padding: 0.15rem 0;
 }
+
+/* A table's first column names a tool, a package or a release: the name stays on one line, and the tables of the
+   home page, one for each category, line up. */
+.md-typeset table:not([class]) th:first-child,
+.md-typeset table:not([class]) td:first-child {
+  min-width: 10rem;
+  white-space: nowrap;
+}

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Writes tools.linked.archi's generated pages from catalogue.yml and from what npm and GitHub publish.
 
-Run it before `mkdocs build`: the tool pages (docs/tools/) and the tables in generated/ are its output, and
-neither is kept in Git. It reads each package's latest version on npm and each tool's latest release on GitHub,
+Run it before `mkdocs build`: the tool pages (docs/tools/) and the tables and lists in generated/ are its output,
+and neither is kept in Git. It reads each package's latest version on npm and each tool's latest release on GitHub,
 then the manifests at that release's tag, so the versions on the site are the published ones. It stops with an
-error, and writes nothing, when the catalogue refers to something it does not hold or a source cannot be read.
+error, and writes nothing, when the catalogue refers to something it does not hold, when the menu in mkdocs.yml
+does not list the tools by the catalogue's categories, or when a source cannot be read.
 
 Set GITHUB_TOKEN to raise GitHub's rate limit; the Pages workflow does.
 """
@@ -135,11 +136,41 @@ def resolve(target: str | dict) -> str | None:
     return f"{url}/tree/{repository['default_branch']}/{target['path']}" if target.get("path") else url
 
 
-def check(catalogue: dict, nav_pages: set[str]) -> None:
+def check(catalogue: dict, nav: list) -> None:
     tools = {tool["id"] for tool in catalogue["tools"]}
     packages = {package["name"] for package in catalogue["packages"]}
+    categories = {category["id"] for category in catalogue["categories"]}
     if len(tools) != len(catalogue["tools"]) or len(packages) != len(catalogue["packages"]):
         fail("a tool id or a package name appears twice in catalogue.yml")
+    if len(categories) != len(catalogue["categories"]):
+        fail("a category id appears twice in catalogue.yml")
+    reading = catalogue["reading"]
+    for key, entry in reading.items():
+        for field in ("title", "url", "about"):
+            if not entry.get(field):
+                fail(f"reading {key} has no {field}")
+    read = set()
+    for kind, items in (("category", catalogue["categories"]), ("tool", catalogue["tools"])):
+        for item in items:
+            for key in item.get("reading", []):
+                if key not in reading:
+                    fail(f"{kind} {item['id']}: reading names {key}, which is not under reading in catalogue.yml")
+                read.add(key)
+    if set(reading) - read:
+        fail(f"reading {', '.join(sorted(set(reading) - read))}: no tool and no category names it")
+    for tool in catalogue["tools"]:
+        if "category" not in tool:
+            fail(f"tool {tool['id']} names no category")
+        if tool["category"] not in categories:
+            fail(f"tool {tool['id']}: its category {tool['category']} is not a category in catalogue.yml")
+    sections = nav_sections(nav)
+    for category in catalogue["categories"]:
+        pages = [f"tools/{tool['id']}.md" for tool in catalogue["tools"] if tool["category"] == category["id"]]
+        if not pages:
+            fail(f"category {category['id']} has no tool")
+        if sections.get(category["name"]) != pages:
+            fail(f"mkdocs.yml's nav needs a section {category['name']} that lists these, in this order, and no other: "
+                 + ", ".join(pages))
     for tool in catalogue["tools"]:
         for field in ("builds_on", "publishes"):
             for name in tool.get(field, []):
@@ -151,8 +182,6 @@ def check(catalogue: dict, nav_pages: set[str]) -> None:
         for link in tool.get("links", []):
             if not link.get("url") and not link.get("github"):
                 fail(f"tool {tool['id']}: the link {link.get('label')} has neither a url nor a github repository")
-        if f"tools/{tool['id']}.md" not in nav_pages:
-            fail(f"tool {tool['id']} has no tools/{tool['id']}.md entry in mkdocs.yml's nav")
         npm_release = tool.get("release", {}).get("npm")
         if npm_release and npm_release not in packages:
             fail(f"tool {tool['id']}: its release names {npm_release}, which is not a package in catalogue.yml")
@@ -164,16 +193,17 @@ def check(catalogue: dict, nav_pages: set[str]) -> None:
             fail(f"package {package['name']}: tool {package['tool']} is not in catalogue.yml")
 
 
-def nav_entries(nav: list) -> set[str]:
-    pages: set[str] = set()
+def nav_sections(nav: list) -> dict[str, list[str]]:
+    """The pages each top-level section of the menu lists, in its order."""
+    sections: dict[str, list[str]] = {}
     for item in nav:
-        values = item.values() if isinstance(item, dict) else [item]
-        for value in values:
+        if not isinstance(item, dict):
+            continue
+        for title, value in item.items():
             if isinstance(value, list):
-                pages |= nav_entries(value)
-            elif isinstance(value, str):
-                pages.add(value)
-    return pages
+                pages = [next(iter(entry.values())) if isinstance(entry, dict) else entry for entry in value]
+                sections[title] = [page for page in pages if isinstance(page, str)]
+    return sections
 
 
 def lower_first(text: str) -> str:
@@ -196,7 +226,30 @@ def pinned(name: str, version: str, latest: dict, note: str = "") -> str:
     return f"{text}, {note}" if note else text
 
 
-def tool_page(tool: dict, release: dict | None, tools: dict) -> str:
+def licence_of(tool: dict, npm: dict) -> str:
+    """A tool's licence as npm or GitHub states it: an SPDX identifier, or nothing where neither names one."""
+    source = tool.get("release", {})
+    if source.get("npm"):
+        return npm[source["npm"]]["license"]
+    repo = source.get("github") or next((link["github"] for link in tool.get("links", []) if link.get("github")), "")
+    repository = public_repository(repo) if repo else None
+    spdx = ((repository or {}).get("license") or {}).get("spdx_id") or ""
+    return "" if spdx == "NOASSERTION" else spdx
+
+
+def reading_line(entry: dict, readers: str = "") -> str:
+    """A guide or an article: its title, the site it is on and what it covers."""
+    site = (urllib.parse.urlsplit(entry["url"]).hostname or "").removeprefix("www.")
+    about = entry["about"].strip()
+    line = f"- [{entry['title']}]({entry['url']}), on {site}. {about[:1].upper()}{about[1:]}."
+    return f"{line} For {readers}." if readers else line
+
+
+def listed(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def tool_page(tool: dict, release: dict | None, tools: dict, category: dict, licence: str, reading: dict) -> str:
     lines = [f"# {tool['name']}", "", f"*{tool['kind']}*", "",
              f"{tool.get('subject', tool['name'])} {lower_first(tool['summary'].strip())}", ""]
     if tool.get("about"):
@@ -206,6 +259,9 @@ def tool_page(tool: dict, release: dict | None, tools: dict) -> str:
         facts.append(f"**Latest release:** [{release['version']}]({release['url']}), {release['date']}")
     if tool.get("status"):
         facts.append(f"**Status:** {tool['status']}")
+    facts.append(f"**Category:** [{category['name']}](../index.md#{category['id']})")
+    if licence:
+        facts.append(f"**Licence:** {licence}")
     for label, field in (("Builds on", "builds_on"), ("Publishes", "publishes")):
         if tool.get(field):
             facts.append(f"**{label}:** " + ", ".join(package_link(name, "../") for name in tool[field]))
@@ -222,14 +278,19 @@ def tool_page(tool: dict, release: dict | None, tools: dict) -> str:
     links = [(label, url) for label, url in links if url]
     if links:
         lines += ["## Links", ""] + [f"- [{label}]({url})" for label, url in links] + [""]
+    keys = list(dict.fromkeys(tool.get("reading", []) + category.get("reading", [])))
+    if keys:
+        lines += ["## Guides and articles", ""] + [reading_line(reading[key]) for key in keys] + [""]
     return "\n".join(lines)
 
 
 def main() -> None:
     catalogue = yaml.safe_load((ROOT / "catalogue.yml").read_text(encoding="utf-8"))
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
-    check(catalogue, nav_entries(config.get("nav", [])))
+    check(catalogue, config.get("nav", []))
     tools = {tool["id"]: tool for tool in catalogue["tools"]}
+    categories = {category["id"]: category for category in catalogue["categories"]}
+    reading = catalogue["reading"]
 
     npm = {package["name"]: npm_package(package["name"]) for package in catalogue["packages"]}
     latest = {name: data["version"] for name, data in npm.items()}
@@ -255,14 +316,38 @@ def main() -> None:
     today = dt.date.today().isoformat()
     as_of = f"*Versions as published on npm and GitHub, read on {today}.*"
 
-    # Tools: a page each, and the table on the home page.
-    pages = {tool["id"]: tool_page(tool, releases.get(tool["id"]), tools) for tool in catalogue["tools"]}
-    rows = ["| Tool | What it does | Latest release |", "| --- | --- | --- |"]
-    for tool in catalogue["tools"]:
-        release = releases.get(tool["id"])
-        state = f"[{release['version']}]({release['url']})<br>{release['date']}" if release else tool.get("status", "—")
-        rows.append(f"| {tool_link(tools, tool['id'], '')} | {tool['summary'].strip()} | {state} |")
-    tools_list = "\n".join(rows + ["", as_of, ""])
+    # Tools: a page each, and on the home page a table for each category.
+    pages = {tool["id"]: tool_page(tool, releases.get(tool["id"]), tools, categories[tool["category"]],
+                                   licence_of(tool, npm), reading)
+             for tool in catalogue["tools"]}
+    rows = []
+    for category in catalogue["categories"]:
+        rows += [f"### {category['name']} {{#{category['id']}}}", "", category["about"].strip(), "",
+                 "| Tool | What it does | Latest release |", "| --- | --- | --- |"]
+        for tool in catalogue["tools"]:
+            if tool["category"] != category["id"]:
+                continue
+            release = releases.get(tool["id"])
+            state = (f"[{release['version']}]({release['url']})<br>{release['date']}" if release
+                     else tool.get("status", "—"))
+            rows.append(f"| {tool_link(tools, tool['id'], '')} | {tool['summary'].strip()} | {state} |")
+        rows.append("")
+    tools_list = "\n".join(rows + [as_of, ""])
+
+    # Guides and articles: by category, each with the tools it concerns.
+    rows = []
+    for category in catalogue["categories"]:
+        readers: dict[str, list[str]] = {}
+        for tool in catalogue["tools"]:
+            if tool["category"] == category["id"]:
+                for key in tool.get("reading", []):
+                    readers.setdefault(key, []).append(tool_link(tools, tool["id"], ""))
+        for key in category.get("reading", []):
+            readers.setdefault(key, [])
+        rows += [f"## {category['name']} {{#{category['id']}}}", ""]
+        rows += [reading_line(reading[key], listed(names) if names else "") for key, names in readers.items()]
+        rows.append("")
+    reading_list = "\n".join(rows)
 
     # Packages: a table, then a section each.
     rows = ["| Package | What it is | Latest | Used by |", "| --- | --- | --- | --- |"]
@@ -315,7 +400,9 @@ def main() -> None:
     (GENERATED / "tools-list.md").write_text(tools_list, encoding="utf-8")
     (GENERATED / "packages-list.md").write_text(packages_list, encoding="utf-8")
     (GENERATED / "compatibility-list.md").write_text(compatibility_list, encoding="utf-8")
-    print(f"generate.py: {len(pages)} tool pages, {len(npm)} packages, {len(releases)} releases ({today})")
+    (GENERATED / "reading-list.md").write_text(reading_list, encoding="utf-8")
+    print(f"generate.py: {len(pages)} tool pages in {len(categories)} categories, {len(npm)} packages, "
+          f"{len(releases)} releases, {len(reading)} guides and articles ({today})")
 
 
 if __name__ == "__main__":
