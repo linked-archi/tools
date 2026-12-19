@@ -423,8 +423,9 @@ tools:
       The skills run on Python 3.10 or newer, with pyoxigraph and PyYAML, and run la-gram-git on Node.js 20 or newer.
     builds_on: [la-gram-git]
     links:
-      - {label: Source and documentation, github: linked-archi/linked-archi-authoring}
-      - {label: Changes, github: linked-archi/linked-archi-authoring, path: CHANGELOG.md}
+      - {label: Documentation, url: "https://linked-archi.github.io/linked-archi-authoring/"}
+      - {label: Release notes, url: "https://linked-archi.github.io/linked-archi-authoring/CHANGELOG/"}
+      - {label: Source, github: linked-archi/linked-archi-authoring}
 
   - id: workspace
     name: Workspace
