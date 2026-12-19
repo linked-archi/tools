@@ -57,8 +57,8 @@ categories:
       as la-gram writes them, for a person to approve.
     reading: [sealing-the-pipes, rediscovery]
 
-  - id: teams
-    name: Teams
+  - id: platform
+    name: Platform
     about: >-
       The workspace shows a model as an inventory, fact sheets, reports and diagrams, on its own or embedded in
       another application. The platform hosts models for review and publication, and gives the workspace its
@@ -430,7 +430,7 @@ tools:
     name: Workspace
     subject: The workspace
     kind: Standalone and embeddable web app
-    category: teams
+    category: platform
     status: In development
     summary: >-
       Opens a Linked.Archi model for browsing and editing in an inventory, fact sheets, reports and diagrams.
@@ -458,7 +458,7 @@ tools:
     name: Platform
     subject: The platform
     kind: Server and portal
-    category: teams
+    category: platform
     reading: [validation, bridging-silos]
     status: In development
     summary: >-
