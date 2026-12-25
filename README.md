@@ -5,12 +5,14 @@ who uses it, and which versions each release uses.
 
 ## How it works
 
-- **`catalogue.yml`** holds what is written by hand: each tool's and package's purpose, links and users.
+- **`catalogue.yml`** holds what is written by hand: each tool's and package's purpose, links and users, the
+  categories the tools are listed by, and the guides and articles about them on meta.linked.archi and
+  pub.linked.archi.
 - **`scripts/generate.py`** reads the latest versions on npm, the latest releases on GitHub and the manifests at each
-  release's tag, then writes the tool pages (`docs/tools/`) and the tables (`generated/`). Neither is kept in
-  Git, so the site never shows a version someone typed.
-- **MkDocs Material** builds the site. `docs/index.md`, `docs/packages.md` and `docs/compatibility.md` are written by
-  hand and include the generated tables.
+  release's tag, then writes the tool pages (`docs/tools/`) and the tables and lists (`generated/`). Neither is kept
+  in Git, so the site never shows a version someone typed.
+- **MkDocs Material** builds the site. `docs/index.md`, `docs/packages.md`, `docs/compatibility.md` and
+  `docs/reading.md` are written by hand and include the generated tables and lists.
 
 ## Build
 
@@ -25,8 +27,10 @@ python3 -m venv .venv
 
 ## Adding a tool or a package
 
-Add it to `catalogue.yml`. A tool also gets its `tools/<id>.md` line in the `nav` of `mkdocs.yml`. The generator
-stops with an error when the catalogue names something it does not hold.
+Add it to `catalogue.yml`. A tool names its category, and gets its `tools/<id>.md` line in that category's section
+of the `nav` in `mkdocs.yml`. A guide or an article about it goes under `reading`, and the tool names it. The
+generator stops with an error when the catalogue names something it does not hold, or when the `nav` does not list
+the tools by their categories.
 
 ## Publishing
 

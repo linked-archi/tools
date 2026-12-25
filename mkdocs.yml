@@ -70,23 +70,38 @@ extra:
     endpoint: https://stats-tools.linked.archi/count
     src: https://stats-tools.linked.archi/count.js
   social:
+    - icon: fontawesome/solid/house
+      link: https://linked.archi/
+      name: linked.archi
+    - icon: fontawesome/solid/book
+      link: https://meta.linked.archi/
+      name: meta.linked.archi
+    - icon: fontawesome/solid/newspaper
+      link: https://pub.linked.archi/
+      name: pub.linked.archi
     - icon: fontawesome/brands/github
       link: https://github.com/linked-archi
       name: Linked.Archi on GitHub
-    - icon: fontawesome/solid/globe
-      link: https://meta.linked.archi/
-      name: meta.linked.archi
 
+# The tools, by the categories of catalogue.yml: scripts/generate.py stops when a section and a category differ.
 nav:
   - Overview: index.md
-  - Tools:
+  - Modelling:
       - tools/la-gram.md
       - tools/la-gram-git.md
-      - tools/rdf2docs.md
       - tools/metamodel-studio.md
+  - Converting:
       - tools/converters.md
+  - Publishing:
+      - tools/rdf2docs.md
+      - tools/la-generate.md
+  - Coding agents:
       - tools/agent-skills.md
+      - tools/linked-archi-authoring.md
+  - Platform:
       - tools/workspace.md
       - tools/platform.md
-  - Packages: packages.md
-  - Compatibility: compatibility.md
+  - Reference:
+      - Packages: packages.md
+      - Compatibility: compatibility.md
+      - Guides and articles: reading.md
