@@ -13,6 +13,12 @@ against metamodels published as linked data at [meta.linked.archi](https://meta.
 many tools combine into one knowledge graph that people, CI pipelines and AI agents can query. The tools on this site
 model that architecture, keep it in Git, bring it in from other notations, publish it and query it.
 
+!!! info "Who this site is for"
+    People who install, run or build on the tools: the pages name the standards and the packages the tools rest on.
+    If RDF and SHACL are new to you, start with the modeller: [open la-gram in your browser](https://app.linked.archi/la-gram/),
+    which needs no installation, or read
+    [What is Linked.Archi?](https://meta.linked.archi/docs/guide/what-is-linked-archi/).
+
 ## Concepts and approach
 
 - **One knowledge graph.** Architecture knowledge sits in many places: capabilities in an ArchiMate model, services
