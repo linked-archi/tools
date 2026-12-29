@@ -432,7 +432,7 @@ tools:
     subject: The workspace
     kind: Standalone and embeddable web app
     category: platform
-    status: In development
+    status: Released with the Platform, and still changing.
     summary: >-
       Opens a Linked.Archi model for browsing and editing in an inventory, fact sheets, reports and diagrams.
     about: >-
@@ -590,7 +590,7 @@ packages:
   - name: metamodel-engine
     summary: >-
       Metamodel Studio's authoring engine, typed: its project model, generator, importer and checks.
-    released: From Metamodel Studio's repository, on its own version line.
+    released: From Metamodel Studio's repository, with Metamodel Studio and on its version.
     source: https://github.com/linked-archi/metamodel-studio/tree/main/packages/engine
     note: Metamodel Studio runs the same engine.
 
