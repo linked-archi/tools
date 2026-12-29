@@ -61,8 +61,9 @@ categories:
     name: Platform
     about: >-
       The workspace shows a model as an inventory, fact sheets, reports and diagrams, on its own or embedded in
-      another application. The platform hosts models for review and publication, and gives the workspace its
-      editing API. Both are in development.
+      another application. The platform keeps an organization's models and serves the workspace to its people, who
+      sign in, change a model, review the changes and publish new versions. Programs use the same models through its
+      API.
     reading: [use-cases]
 
 reading:
@@ -247,8 +248,7 @@ tools:
       Checks la-gram's models in Git, rewrites them as la-gram writes them, compares them by element and merges
       them, on the command line and in CI.
     about: >-
-      It runs from npm or as a container image, and its CI templates check every push and merge request. The
-      Linked.Archi platform runs it for its editing API.
+      It runs from npm or as a container image, and its CI templates check every push and merge request.
     release: {npm: la-gram-git}
     pins: [{repo: linked-archi/la-gram, ref: "la-gram-git-v{version}", path: package.json, note: bundled}]
     get: |-
@@ -257,7 +257,7 @@ tools:
       docker pull ghcr.io/linked-archi/la-gram-git:{version}
       ```
     builds_on: [kernel]
-    used_by: [platform, linked-archi-authoring]
+    used_by: [linked-archi-authoring]
     links:
       - {label: In CI, url: "https://app.linked.archi/la-gram/docs/reference/la-gram-git-ci/"}
       - {label: Container image, url: "https://app.linked.archi/la-gram/docs/reference/container-image/"}
@@ -442,6 +442,9 @@ tools:
     get: |-
       **[Open the Workspace demo](https://app.linked.archi/workspace/)** to explore a sample model in your browser.
 
+      To work on shared models with other people, run the [Platform](platform.md). Each of its releases includes the
+      Workspace.
+
       To run the demo locally, follow the [source setup](https://github.com/linked-archi/workspace#develop) and use
       Node 22.12 or later on Node 22, or Node 24 or later.
 
@@ -449,7 +452,7 @@ tools:
       npm ci
       npm run dev
       ```
-    builds_on: [kernel, la-gram-canvas, la-gram-session, view-contracts, capability-map, report-view, diagram-viewport]
+    builds_on: [kernel, la-gram-canvas, la-gram-session, view-contracts, capability-map, report-view, diagram-viewport, metamodel-studio]
     links:
       - {label: Source, github: linked-archi/workspace}
       - {label: Embedding guide, url: "https://github.com/linked-archi/workspace/blob/main/docs/embedding.md"}
@@ -458,26 +461,47 @@ tools:
   - id: platform
     name: Platform
     subject: The platform
-    kind: Server and portal
+    kind: Server, as a container image
     category: platform
-    reading: [validation, bridging-silos]
-    status: In development
+    reading: [validation, build-your-own-metamodel]
+    status: Released, and still changing. Until version 1.0.0, a new release can ask you to change your installation.
     summary: >-
-      Imports architecture models into RDF4J for browsing and SHACL validation, and supports branch-based editing,
-      review and publication.
+      Keeps an organization's architecture models in one place, where people and programs work on them together and
+      changes are reviewed before they are published.
     about: >-
-      The portal shows relationship graphs, capability maps and reports. Its editing API gives the Workspace
-      access to Git- and RDF4J-backed models for proposing and publishing changes. The Platform repository publishes
-      the shared view contracts and renderers.
+      People sign in with their organization's identity provider and work in the [workspace](workspace.md), which the
+      platform serves. The platform checks each change with the rules of the model's metamodel. A curator reviews the
+      change and publishes it as a new version, unless an administrator lets editors publish their own changes. The
+      models use ArchiMate 4.0, ArchiMate 3.2 or an extension made in Metamodel Studio. A model can be connected to a
+      Git host, so that people also edit it in la-gram. Programs read models and propose changes through an HTTP API.
+      The platform's repository also holds a prototype that converts models from other tools and shows them as graphs.
+    release: {github: linked-archi/platform, tag: v}
+    pins: [{path: model-codec/package.json}]
     get: |-
-      Follow the [local development guide](https://github.com/linked-archi/platform/blob/main/docs/local-development.md)
-      to run the portal and RDF4J. Run `make docs` from the source checkout to serve its MkDocs guide locally.
-    builds_on: [la-gram-git]
+      To try it on your computer, you need Docker with Compose v2, and the ports 8080 and 8081 free. These commands
+      download the starter, which runs the platform with a database, an identity provider and a sample model:
+
+      ```sh
+      curl -fL https://github.com/linked-archi/platform/releases/download/v{version}/linked-archi-starter-{version}.tar.gz \
+        | tar -xz
+      cd linked-archi-starter-{version}
+      docker compose up --wait
+      docker compose run --rm registry
+      ```
+
+      Then open <http://localhost:8080/workspace/> and sign in as `alex` with the password `alex`.
+
+      For an installation of your own, run the image `ghcr.io/linked-archi/platform:{version}` with a PostgreSQL
+      database and your identity provider, as
+      [Run the service's image](https://linked-archi.github.io/platform/hosted-foundation/#run-the-services-image)
+      describes.
+    builds_on: [kernel]
     publishes: [view-contracts, graph-core, graph-engine, graph-view, capability-map, report-view]
     links:
+      - {label: Documentation, url: "https://linked-archi.github.io/platform/"}
+      - {label: Integrator's guide, url: "https://linked-archi.github.io/platform/integrators-guide/"}
+      - {label: Releases and compatibility, url: "https://linked-archi.github.io/platform/releases/"}
       - {label: Source, github: linked-archi/platform}
-      - {label: Documentation, github: linked-archi/platform, path: docs}
-      - {label: Deployment guide, url: "https://github.com/linked-archi/platform/blob/main/docs/deployment.md"}
 
 packages:
   - name: kernel
@@ -486,7 +510,7 @@ packages:
       validation and canonical Turtle.
     released: From its own repository.
     source: https://github.com/linked-archi/kernel
-    used_by: [la-gram, la-gram-git, rdf2docs, metamodel-studio, workspace]
+    used_by: [la-gram, la-gram-git, rdf2docs, metamodel-studio, workspace, platform]
     note: la-gram-git carries it bundled; Metamodel Studio checks its output with it.
 
   - name: la-gram-git
@@ -494,7 +518,7 @@ packages:
     tool: la-gram-git
     released: From la-gram's repository, on its own version line.
     source: https://github.com/linked-archi/la-gram/tree/main/packages/la-gram-git
-    used_by: [platform, linked-archi-authoring]
+    used_by: [linked-archi-authoring]
     note: And CI pipelines, through its templates.
 
   - name: la-gram-canvas
@@ -522,7 +546,7 @@ packages:
     released: From the platform's repository.
     source: {github: linked-archi/platform, path: ui/packages/graph-core}
     used_by: [platform]
-    note: The Portal and the static explorer.
+    note: Its prototype and the static explorer.
     planned: The workspace's graph tab.
 
   - name: graph-engine
@@ -530,7 +554,7 @@ packages:
     released: From the platform's repository.
     source: {github: linked-archi/platform, path: ui/packages/graph-engine}
     used_by: [platform]
-    note: The Portal and the static explorer.
+    note: Its prototype and the static explorer.
     planned: The workspace's graph tab.
 
   - name: graph-view
@@ -538,7 +562,7 @@ packages:
     released: From the platform's repository.
     source: {github: linked-archi/platform, path: ui/packages/graph-view}
     used_by: [platform]
-    note: The Portal.
+    note: Its prototype.
     planned: The workspace's graph tab.
 
   - name: capability-map
@@ -560,7 +584,8 @@ packages:
     tool: metamodel-studio
     released: With Metamodel Studio, under its version.
     source: https://github.com/linked-archi/metamodel-studio
-    planned: The workspace's Administration, to edit extensions of the metamodels a workspace serves.
+    used_by: [workspace]
+    note: Its Administration, to edit extensions of the metamodels a workspace serves.
 
   - name: metamodel-engine
     summary: >-
