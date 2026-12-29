@@ -108,7 +108,7 @@
 
 # The kernel is the model logic each of them runs; the canvas and the session name it as their peer, and
 # la-gram-git carries it bundled. rdf2docs' renderer is built from the canvas on the kernel.
-:kernel am4:serves :la-gram, :la-gram-git, :workspace, :rdf2docs, :la-gram-canvas, :la-gram-session .
+:kernel am4:serves :la-gram, :la-gram-git, :workspace, :platform, :rdf2docs, :la-gram-canvas, :la-gram-session .
 
 :la-gram-canvas am4:serves :workspace, :rdf2docs .
 :la-gram-session am4:serves :workspace .
@@ -120,9 +120,8 @@
 :graph-core am4:serves :graph-engine, :graph-view .
 :graph-engine am4:serves :graph-view .
 
-# The platform runs la-gram-git for its editing API, and linked-archi-authoring's skills to lay out and check
-# each model file they write.
-:la-gram-git am4:serves :platform, :linked-archi-authoring .
+# linked-archi-authoring's skills run la-gram-git to lay out and check each model file they write.
+:la-gram-git am4:serves :linked-archi-authoring .
 
 # The metamodels the kernel loads are published at meta.linked.archi; the kernel carries copies of them, and
 # la-generate copies of the ones it writes documents for, with their deliverable templates and questions.
@@ -259,8 +258,8 @@
 :l-kernel-la-gram-git a arch-vis:Link ;
     arch-vis:source :n-kernel ; arch-vis:target :n-la-gram-git ; arch-vis:view :view-tools .
 
-:l-la-gram-git-platform a arch-vis:Link ;
-    arch-vis:source :n-la-gram-git ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
+:l-kernel-platform a arch-vis:Link ;
+    arch-vis:source :n-kernel ; arch-vis:target :n-platform ; arch-vis:view :view-tools .
 
 :l-la-gram-git-authoring a arch-vis:Link ;
     arch-vis:source :n-la-gram-git ; arch-vis:target :n-linked-archi-authoring ; arch-vis:view :view-tools .

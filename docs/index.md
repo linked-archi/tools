@@ -31,9 +31,9 @@ model that architecture, keep it in Git, bring it in from other notations, publi
 - **W3C standards, each with one job.** RDF is the data model, OWL gives meaning, SHACL validates, SKOS classifies
   and SPARQL asks. Every relationship is a direct predicate for traversal, and also a resource of its own when it
   carries properties or provenance, joined by RDF 1.2's `rdf:reifies`.
-- **One model kernel.** la-gram, la-gram-git, the workspace and rdf2docs' renderer run the same kernel. It loads a
-  metamodel from its manifest and edits models by its rules, so a model one tool saves, another reads the same way.
-  Neither la-gram nor the workspace has a language's rules in its code: they come from the metamodel.
+- **One model kernel.** la-gram, la-gram-git, the workspace, the platform and rdf2docs' renderer run the same kernel.
+  It loads a metamodel from its manifest and edits models by its rules, so a model one tool saves, another reads the
+  same way. Neither la-gram nor the workspace has a language's rules in its code: they come from the metamodel.
 - **Models in Git, checks in CI.** A model is a set of RDF files in a repository. la-gram-git keeps them in one
   canonical form and merges them by element; SHACL shapes check them on every push, and rdf2docs publishes them.
 - **Open source.** The semantic assets are published under CC BY 4.0. la-gram, the kernel, rdf2docs, la-generate,
@@ -57,19 +57,20 @@ pub.linked.archi, by the same categories.
 The tools share their model logic and their user interface through packages on npm. The view below is an
 ArchiMate 4.0 model of them: the tools above, the packages they use below.
 
-[![An ArchiMate 4.0 view: rdf2docs, la-gram, the workspace, linked-archi-authoring, la-gram-git, the platform and Metamodel Studio above; the diagram viewport, la-gram's canvas and session, the kernel, the view renderers and the metamodel engine below; meta.linked.archi under the kernel. la-gram is composed of its canvas and session, Metamodel Studio of its engine; the kernel serves la-gram, la-gram-git and the workspace; la-gram-git serves linked-archi-authoring and the platform; the workspace uses the canvas, the session, the viewport, the kernel and the view renderers.](architecture/linked-archi-tools.svg)](architecture/linked-archi-tools.svg)
+[![An ArchiMate 4.0 view: rdf2docs, la-gram, the workspace, linked-archi-authoring, la-gram-git, the platform and Metamodel Studio above; the diagram viewport, la-gram's canvas and session, the kernel, the view renderers and the metamodel engine below; meta.linked.archi under the kernel. la-gram is composed of its canvas and session, Metamodel Studio of its engine; the kernel serves la-gram, la-gram-git, the workspace and the platform; la-gram-git serves linked-archi-authoring; the workspace uses the canvas, the session, the viewport, the kernel and the view renderers.](architecture/linked-archi-tools.svg)](architecture/linked-archi-tools.svg)
 
 *Seven tools, and the packages that let each one reuse what another built.*
 
 <small>[View source model](architecture/linked-archi-tools.ttl) · [Try it out ▶](https://meta.linked.archi/docs/demos/playground-ttl.html?ttl=https://tools.linked.archi/architecture/linked-archi-tools.ttl){:target="_blank"}</small>
 
-- **The kernel** is the model logic: la-gram, la-gram-git and the workspace use it directly, and rdf2docs through
-  its renderer. It loads the metamodels published at meta.linked.archi, and carries copies of them.
+- **The kernel** is the model logic: la-gram, la-gram-git, the workspace and the platform use it directly, and
+  rdf2docs through its renderer. It loads the metamodels published at meta.linked.archi, and carries copies of them.
 - **la-gram** is built from its canvas and its editing session, and publishes both. The workspace embeds them to draw
   and edit diagrams, and rdf2docs draws every view of a documentation site with the canvas.
 - **The workspace** also uses the platform's view renderers for its reports and capability map, and rdf2docs'
   diagram viewport for panning and zooming, the same controls rdf2docs' own pages have.
-- **The platform** runs la-gram-git for its editing API, and its Portal uses the same view renderers.
+- **The platform** reads, checks and merges models with the kernel, and serves the workspace to the people who sign
+  in. The view renderers are published from its repository, and its prototype uses them too.
 - **linked-archi-authoring**'s skills run la-gram-git to lay out each model file they write as la-gram saves it,
   and to check it.
 - **Metamodel Studio** is built from its authoring engine, published for other applications to author metamodels
