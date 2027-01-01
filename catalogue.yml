@@ -274,7 +274,8 @@ tools:
     about: >-
       It also writes a context document an AI assistant can answer architecture questions from. It runs from the
       command line, in a container and in CI, so a model kept in a repository is documented at every push. la-gram's
-      canvas draws its views, in headless Chrome.
+      canvas draws its views, in headless Chrome. On a view's page, a reader shows and hides the annotations that
+      were drawn over the view in la-gram, such as the notes of a review.
     release: {github: linked-archi/rdf2docs, tag: v}
     pins:
       - {path: scripts/la-gram-renderer/package.json}
